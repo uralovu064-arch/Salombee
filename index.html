@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Absoatov · Kasb Yordamchi AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f7f6;--bg2:#e6f1ee;--card:#ffffff;--tx:#1d2b36;--mu:#64768a;--gold:#2a8c7e;--gold2:#4bb3a0;--bd:#dce8e5;--glow:rgba(42,140,126,.16);--btx:#ffffff;--soft:#e2f3ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f171b;--bg2:#13222a;--card:#172229;--tx:#e7f1f2;--mu:#8aa0ab;--gold:#4fc3b0;--gold2:#7bd8c8;--bd:#243640;--glow:rgba(79,195,176,.12);--btx:#0b1a18;--soft:#1b3036}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f171b;--bg2:#13222a;--card:#172229;--tx:#e7f1f2;--mu:#8aa0ab;--gold:#4fc3b0;--gold2:#7bd8c8;--bd:#243640;--glow:rgba(79,195,176,.12);--btx:#0b1a18;--soft:#1b3036}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 360px) no-repeat,var(--bg);color:var(--tx);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.65;min-height:100vh}
+.serif,h1,h2,h3{font-family:inherit}
+.hide{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700;color:var(--gold);text-align:center}
+.auth{min-height:92vh;display:flex;align-items:center;justify-content:center}
+.box{width:100%;max-width:410px;background:var(--card);border:1px solid var(--bd);border-radius:26px;padding:34px 28px;box-shadow:0 20px 60px var(--glow)}
+.mono{width:66px;height:66px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:var(--btx)}
+h1{font-size:28px;margin:6px 0 4px;text-align:center;font-weight:800}
+.sub{color:var(--mu);text-align:center;font-size:15px;margin:0 0 20px}
+input,textarea{width:100%;padding:14px 16px;border:1.5px solid var(--bd);border-radius:14px;background:var(--bg);color:var(--tx);font:inherit;margin-bottom:12px;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px var(--glow)}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;transition:transform .15s,box-shadow .2s,background .2s}
+button:active{transform:scale(.98)}
+.pri{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--btx);width:100%;font-weight:800;font-size:16px;padding:14px 18px;box-shadow:0 8px 20px var(--glow)}
+.ghost{background:var(--soft);color:var(--gold);font-weight:700;font-size:14px}
+.err{color:#d6453d;font-size:14px;min-height:20px;margin:0 0 8px;text-align:center}
+.note{font-size:13px;color:var(--mu);text-align:center;margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 18px}
+.brand{font-size:24px;font-weight:800;color:var(--gold)}
+.hello{color:var(--mu);font-size:14px}
+.hero{text-align:center;margin:8px 0 22px}
+.hero h2{font-size:34px;margin:8px 0;font-weight:800;line-height:1.2}
+.hero p{color:var(--mu);margin:0 auto;max-width:520px;font-size:16px}
+.line{display:none}
+.search{margin-bottom:14px;padding:16px 18px;border-radius:18px;box-shadow:0 6px 18px var(--glow);background:var(--card)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}
+.tab{white-space:nowrap;background:var(--card);border:1.5px solid var(--bd);color:var(--mu);border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700}
+.tab.on{border-color:transparent;color:var(--btx);background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px 12px;text-align:center;cursor:pointer;color:var(--tx);transition:transform .2s,box-shadow .2s;position:relative;box-shadow:0 2px 10px rgba(20,40,40,.05)}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px var(--glow)}
+.card .e{font-size:32px;width:62px;height:62px;margin:0 auto;border-radius:20px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.card .n{font-size:17px;font-weight:800;margin-top:10px}
+.card .d{font-size:13px;color:var(--mu)}
+.card .tag{position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--gold);background:var(--soft);padding:2px 8px;border-radius:8px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px;margin-bottom:16px;box-shadow:0 4px 16px rgba(20,40,40,.04)}
+.panel h3{margin:0 0 12px;font-size:19px;font-weight:800}
+.panel ul{margin:0;padding-left:20px;font-size:16px}.panel li{margin-bottom:8px}
+.ph{display:flex;align-items:center;gap:16px}
+.ph .big{font-size:42px;width:74px;height:74px;border-radius:24px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex:none}
+.ph h2{margin:0;font-size:30px;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:12px 4px;border-bottom:1px solid var(--bd);vertical-align:top}
+td:last-child{text-align:right;color:var(--gold);font-weight:800;white-space:nowrap;padding-left:12px}
+.scroll{overflow-x:auto}
+.warn{font-size:13px;color:var(--mu);margin-top:10px}
+.chat{height:min(56vh,540px);min-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px;background:var(--bg);border-radius:20px;scroll-behavior:smooth}
+.m{max-width:86%;padding:12px 16px;border-radius:20px;white-space:pre-wrap;word-wrap:break-word;font-size:16px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--btx);border-bottom-right-radius:6px;font-weight:600}
+.m.a{align-self:flex-start;background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:6px;box-shadow:0 2px 8px rgba(20,40,40,.05)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{background:var(--soft);border:none;color:var(--gold);font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px}
+.chip:hover{box-shadow:0 4px 12px var(--glow)}
+.row{display:flex;gap:10px;align-items:flex-end;position:sticky;bottom:8px;background:var(--card);padding:8px;border-radius:20px;border:1px solid var(--bd);box-shadow:0 8px 24px var(--glow)}
+.row textarea{margin:0;resize:none;height:50px;border:none;background:transparent;box-shadow:none!important}
+.row button{height:50px;width:auto;padding:0 22px}
+.more{margin-top:26px}
+.more h3{font-size:21px;font-weight:800;margin:0 0 12px}
+.aiq{margin:10px 0 14px}
+.load{text-align:center;color:var(--mu);padding:28px 0}
+input,textarea{font-size:16px}
+@media (max-width:600px){
+.wrap{padding:12px}
+.brand{font-size:21px}
+.hero h2{font-size:27px}
+.hero p{font-size:15px}
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.card{padding:16px 8px}
+.card .e{width:54px;height:54px;font-size:28px}
+.panel{padding:16px;border-radius:20px}
+.ph .big{width:60px;height:60px;font-size:34px}
+.ph h2{font-size:25px}
+.chat{height:calc(100dvh - 380px);min-height:260px;padding:10px}
+.m{max-width:92%}
+td{font-size:14px}
+button{min-height:46px}
+.box{padding:30px 22px}
+}
+.intro{position:fixed;inset:0;z-index:50;background:radial-gradient(900px 600px at 50% 40%,#12504c,#06201f 70%);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;transition:opacity .6s}
+.intro.out{opacity:0;pointer-events:none}
+.intro canvas{position:absolute;inset:0}
+.itxt{position:relative;padding:24px;max-width:720px}
+.itxt>div{opacity:0;animation:iup 1s ease forwards}
+.i1{font-size:20px;letter-spacing:.3em;text-transform:uppercase;color:#9ee6d8;animation-delay:.3s!important}
+.i2{font-size:clamp(38px,9vw,76px);font-weight:800;line-height:1.1;margin:14px 0;background:linear-gradient(90deg,#fff,#8ff0dc,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:iup 1s ease .9s forwards,shine 3s linear 1.9s infinite!important}
+.i3{font-size:18px;color:#cfeee8;animation-delay:1.6s!important}
+#iskip{position:absolute;bottom:calc(60px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:auto;padding:13px 32px;opacity:0;animation:fin .6s ease 2.4s forwards}
+.ibar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.12)}
+.ibar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4bb3a0,#9ee6d8);animation:ibar 7s linear forwards}
+@keyframes iup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes fin{to{opacity:1}}
+@keyframes shine{to{background-position:-200% center}}
+@keyframes ibar{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.itxt>div,#iskip{animation:none!important;opacity:1}.ibar i{animation:none;width:100%}}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 14px}
+.sl{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--soft);color:var(--gold);font-weight:800;font-size:14px;text-decoration:none;transition:box-shadow .2s,transform .15s}
+.sl:hover{box-shadow:0 6px 16px var(--glow);transform:translateY(-1px)}
+.panel ol{margin:0;padding-left:22px;font-size:16px}.panel ol li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="intro" class="intro"><canvas id="cv"></canvas><div class="itxt"><div class="i1">Xush kelibsiz</div><div class="i2">Absoatov saytiga</div><div class="i3">Kasblar, narxlar va aqlli yordamchi bir joyda</div></div><button class="pri" id="iskip">Davom etish</button><div class="ibar"><i></i></div></div>
+
+<div id="auth" class="wrap auth hide">
+  <div class="box">
+    <div class="mono">A</div>
+    <div class="eyebrow">Absoatov</div>
+    <h1 id="atitle">Xush kelibsiz</h1>
+    <p class="sub" id="asub"></p>
+    <input id="login" placeholder="Login" autocomplete="username" autocapitalize="none">
+    <input id="pass" type="password" placeholder="Parol" autocomplete="current-password">
+    <p class="err" id="err"></p>
+    <button class="pri" id="abtn">Davom etish</button>
+    <p class="note" id="anote"></p>
+    <div class="links" style="margin:16px 0 0"><a class="sl" href="https://t.me/I7ADVva" target="_blank" rel="noopener noreferrer">✈️ Telegram</a><a class="sl" href="https://www.instagram.com/xvx707/" target="_blank" rel="noopener noreferrer">📷 Instagram</a></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hide">
+  <div class="top">
+    <div><div class="brand serif">Absoatov</div><div class="hello" id="hello"></div></div>
+    <button class="ghost" id="out">Chiqish</button>
+  </div>
+  <div class="links"><a class="sl" href="https://t.me/I7ADVva" target="_blank" rel="noopener noreferrer">✈️ Telegram</a><a class="sl" href="https://www.instagram.com/xvx707/" target="_blank" rel="noopener noreferrer">📷 Instagram</a></div>
+
+  <div id="home">
+    <div class="hero">
+      <div class="eyebrow">Kasb yordamchi AI</div>
+      <h2>Har bir kasb uchun<br>bitta aqlli yordamchi</h2>
+      <div class="line"></div>
+      <p>Ustalar, mutaxassislar va ijodkorlar uchun: ma’lumot, narxlar va AI maslahatchi bir joyda.</p>
+    </div>
+    <input class="search" id="q" placeholder="Dunyodagi istalgan kasbni qidiring...">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+    <div class="more" id="more"></div>
+  </div>
+
+  <div id="prof" class="hide">
+    <button class="ghost" id="back" style="margin-bottom:14px">← Barcha kasblar</button>
+    <div class="panel"><div class="ph"><div class="big" id="pe"></div><div><h2 id="ptitle"></h2><div id="pdesc" class="hello"></div></div></div></div>
+    <div class="panel"><h3>Foydali ma’lumotlar</h3><ul id="pinfo"></ul></div>
+    <div class="panel hide" id="pricep"><h3 id="pricet">Taxminiy narxlar</h3><div class="scroll"><table id="ptable"></table></div><div class="warn">Narxlar taxminiy va bozorga, markaga, holatga qarab o‘zgaradi. Xarid oldidan sotuvchidan aniq narxni so‘rang.</div></div>
+    <div class="panel hide" id="learnp"><h3>📘 O‘rganish uchun kerakli ma’lumotlar</h3><ol id="plearn"></ol></div>
+    <div class="panel hide" id="toolp"><h3>🧰 Kerakli jihozlar</h3><ul id="ptools"></ul></div>
+    <div class="panel">
+      <h3>AI yordamchi</h3>
+      <div class="chat" id="chat"></div>
+      <div class="chips" id="chips"></div>
+      <div class="row">
+        <textarea id="msg" placeholder="Savolingizni yozing..."></textarea>
+        <button class="pri" id="send">Yuborish</button>
+      </div>
+      <p class="note" id="aiNote"></p>
+      <button class="ghost hide" id="diag" style="margin-top:10px;width:100%">AI ni tekshirish</button>
+      <div id="keyBox" class="hide" style="margin-top:12px"><input id="keyIn" type="password" placeholder="Anthropic API kalit (sk-ant-...)" autocomplete="off"><button class="pri" id="keySave">Kalitni saqlash</button><p class="note">Faqat yuklab olingan faylda ishlaydi. Kalit shu qurilmada saqlanadi, uni hech kimga bermang.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CATS=["Hammasi","Texnik ustalar","Qurilish","Ofis va ijod","Xizmat"];
+const P=[
+{id:"mexanik",c:"Texnik ustalar",e:"🔧",n:"Avtomexanik",d:"Dvigatel va ehtiyot qismlar",hot:1,ds:"Mashina ta’miri, dvigatellar, diagnostika va ehtiyot qismlar.",
+ info:["Dvigatel ta’mirining asosiy turlari: joriy ta’mir, kapital ta’mir va dvigatelni almashtirish.","Ko‘p uchraydigan nosozlik belgilari: moy sarfi, tutun rangi, qizib ketish, g‘alati shovqin.","Moyni har 7–10 ming km da almashtirish tavsiya etiladi (markaga qarab farq qiladi).","Ehtiyot qism olishda original, sifatli analog va ishlatilgan (kontrakt) variantlarini solishtiring."],
+ pt:"Dvigatellar narxi (taxminiy, so‘m)",
+ prices:[["Damas 0.8 dvigateli (ishlatilgan)","8–15 mln"],["Nexia 1.5 dvigateli (ishlatilgan)","12–22 mln"],["Cobalt / Gentra 1.5 dvigateli (yangi, yig‘ma)","25–40 mln"],["Import kontrakt dvigatel (1.5–2.0 L)","15–35 mln"],["Dvigatel kapital ta’miri (ish haqi)","3–8 mln"]],
+ tools:["OBD-II diagnostika skaneri","Kalit va golovkalar to‘plami (8–32 mm)","Moment kaliti (dinamometrik kalit)","Kompressometr (siqilish o‘lchagich)","Gidravlik domkrat va podstavkalar","Dvigatel ko‘targich (kran)","Multimetr va stetoskop"],
+ chips:["Dvigatel qizib ketishining sabablari nima?","Nexia uchun kapital ta’mir qanday bosqichlardan iborat?"],
+ ai:"tajribali avtomexanik-usta. O‘zbekistonda keng tarqalgan mashinalarni (Damas, Nexia, Cobalt, Gentra, Spark, Lacetti, Matiz) yaxshi bil. Nosozlikni bosqichma-bosqich aniqla, taxminiy narxni so‘mda ayt va xavfsizlikni eslat."},
+{id:"avtoelektrik",c:"Texnik ustalar",e:"🔋",n:"Avto elektrik",d:"Elektr tizimi, akkumulyator",ds:"Mashina elektr tizimi, akkumulyator, generator, starter.",
+ info:["Akkumulyator o‘rtacha 3–5 yil xizmat qiladi.","Zaryad kuchlanishi dvigatel yurganda 13.8–14.5 V bo‘lishi kerak.","Sug‘urta (predoxranitel) o‘rniga kuchliroq sug‘urta qo‘ymang.","Simlarni aniq ulang, izolyatsiyani tekshiring."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Akkumulyator 60 Ah","700 ming – 1.5 mln"],["Generator (yangi)","1–2.5 mln"],["Starter (yangi)","800 ming – 2 mln"],["Svecha (4 dona)","100–300 ming"],["Diagnostika xizmati","100–300 ming"]],
+ tools:["Multimetr","Kuchlanish tester (probnik)","Akkumulyator zaryad qurilmasi","Lampochka-nazoratchi","Lehim uskunasi"],
+ chips:["Akkumulyator tez o‘tirib qolishining sababi nima?","Starter burilmasa nimani tekshiraman?"],
+ ai:"tajribali avto elektrik. Elektr nosozliklarini oddiydan murakkabga qarab tekshirish tartibini ber."},
+{id:"kuzov",c:"Texnik ustalar",e:"🚗",n:"Kuzov va bo‘yoq ustasi",d:"Kuzov ta’miri, bo‘yash",ds:"Kuzov to‘g‘rilash, shpaklyovka, bo‘yash va jilolash.",
+ info:["Ish tartibi: tozalash, to‘g‘rilash, shpaklyovka, gruntovka, bo‘yoq, lak.","Bo‘yoq rangi mashina kodi bo‘yicha tanlanadi.","Zanglagan joyni to‘liq tozalamay bo‘yash — katta xato.","Bo‘yash uchun chang va namlik yo‘q xona (kamera) kerak."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Bitta detalni bo‘yash","300–800 ming"],["To‘liq bo‘yash","6–15 mln"],["Kichik tirnalish (polirovka)","100–300 ming"],["Bamper ta’miri","300–700 ming"]],
+ tools:["Kompressor va pulverizator","Shlifovka mashinasi","Polirovka mashinasi","Shpaklyovka to‘plami","Maska va himoya kiyimi"],
+ chips:["Zang bosgan eshikni qanday ta’mirlayman?","Bo‘yoq rangini qanday to‘g‘ri tanlayman?"],
+ ai:"tajribali kuzov va bo‘yoq ustasi. Ish bosqichlari va materiallarni aniq tushuntir."},
+{id:"shinomontaj",c:"Texnik ustalar",e:"🛞",n:"Shinomontaj ustasi",d:"G‘ildirak va balans",ds:"Shina almashtirish, balansirovka, disklar.",
+ info:["Shina bosimini oyiga bir marta tekshiring.","Mavsumiy shinani (qish/yoz) o‘z vaqtida almashtiring.","Shina ishlab chiqarilgan sana (DOT) 5–6 yildan oshmasin.","Balansirovka titrashni yo‘qotadi va shinani asraydi."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Shina almashtirish (1 g‘ildirak)","30–60 ming"],["Balansirovka (1 g‘ildirak)","20–40 ming"],["Yangi shina 185/65 R14","500–900 ming"],["Quyma disk (1 dona)","400 ming – 1.2 mln"]],
+ tools:["Shina almashtirish stanogi","Balansirovka stanogi","Shina bosimi o‘lchagich","Kompressor","G‘ildirak kaliti"],
+ chips:["Shina o‘lchamini qanday o‘qiyman?","Balansirovka qachon kerak?"],
+ ai:"tajribali shinomontaj ustasi. Shinalar, bosim va xavfsizlik haqida aniq maslahat ber."},
+{id:"elektrik",c:"Qurilish",e:"⚡",n:"Elektrik",d:"Uy va ofis elektr tarmog‘i",hot:1,ds:"Elektr simlar, rozetka, avtomatlar va xavfsizlik.",
+ info:["Ishni boshlashdan oldin kuchlanishni o‘chiring va tekshiring.","Sim kesimi yukka mos bo‘lishi kerak: yoritish 1.5 mm², rozetka 2.5 mm².","Hammom va oshxona uchun UZO (qoldiq tok qurilmasi) o‘rnating.","Nol, faza va yerni (PE) aralashtirmang."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Rozetka o‘rnatish","30–60 ming"],["Avtomat (16A)","30–80 ming"],["Sim 2.5 mm² (1 metr)","8–15 ming"],["Uy simlarini almashtirish (1 xona)","1–3 mln"]],
+ tools:["Multimetr","Fazaikor (indikator)","Izolyatsiya kleykasi","Sim soyuvchi va qisqich","Perforator"],
+ chips:["Rozetka isib ketsa nima qilaman?","Uy uchun avtomat va sim kesimini qanday tanlayman?"],
+ ai:"tajribali elektrik. Xavfsizlikni birinchi o‘ringa qo‘y; xavfli ishlarda litsenziyali mutaxassisga murojaat qilishni tavsiya et."},
+{id:"santexnik",c:"Qurilish",e:"🚿",n:"Santexnik",d:"Suv, quvur va isitish",ds:"Suv quvurlari, kanalizatsiya, kranlar va isitish tizimlari.",
+ info:["Quvur turlari: polipropilen (PPR), metall-plastik, mis.","Oqish bo‘lsa avval asosiy kranni yoping.","Isitish mavsumi oldidan radiatorlarni havodan tozalang.","Fitinglarni siqishda ortiqcha kuch ishlatmang."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Kran almashtirish","50–150 ming"],["Unitaz o‘rnatish","200–500 ming"],["PPR quvur (1 metr)","8–20 ming"],["Quvur tiqilishini tozalash","100–300 ming"]],
+ tools:["Gaz kaliti","Quvur kesgich","PPR payvandlash apparati","Plunjer va tros","Teflon lenta (FUM)"],
+ chips:["Kran tomchilasa nima qilaman?","PPR quvurni qanday payvandlayman?"],
+ ai:"tajribali santexnik. Ishni qadam-baqadam tushuntir, kerakli material va asbobni ayt."},
+{id:"payvandchi",c:"Qurilish",e:"🔥",n:"Payvandchi",d:"Payvandlash va metall",ds:"Elektrod va argon payvandlash, metall konstruksiyalar.",
+ info:["Himoya: maska, qo‘lqop, charm kiyim va yaxshi shamollatish.","Payvand turlari: MMA (elektrod), MIG/MAG, TIG (argon).","Elektrod diametri metall qalinligiga mos tanlanadi.","Payvandlashdan oldin metall yuzani tozalang."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Payvand apparati (invertor)","1–3 mln"],["Elektrod 3 mm (1 kg)","25–45 ming"],["Himoya maskasi (xameleon)","200–600 ming"],["Eshik/darvoza payvandi (ish haqi)","kelishilgan narx"]],
+ tools:["Invertor payvand apparati","Maska (xameleon)","Bolgarka (burchakli silliqlagich)","Payvand stoli va qisqichlar","Metr va burchaklik"],
+ chips:["Yupqa metallni teshmasdan qanday payvandlayman?","Elektrodni qanday tanlayman?"],
+ ai:"tajribali payvandchi. Texnika va xavfsizlik bo‘yicha aniq maslahat ber."},
+{id:"quruvchi",c:"Qurilish",e:"🏗️",n:"Quruvchi usta",d:"Ta’mir va qurilish",ds:"Devor, pol, suvoq, kafel, ta’mirlash ishlari.",
+ info:["Ta’mir tartibi: buzish, kommunikatsiya, suvoq, shpaklyovka, pol, bo‘yoq.","Material hisobi: maydonga 10% zaxira qo‘shing.","Kafel yotqizishda sath (uroven) va chok krestlaridan foydalaning.","Ishni boshlashdan oldin yozma kelishuv tuzing."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Kafel yotqizish (1 m²)","60–120 ming"],["Devor shpaklyovkasi (1 m²)","25–60 ming"],["Suvoq (1 m²)","30–70 ming"],["Sement 50 kg","60–90 ming"]],
+ tools:["Sath (uroven) va lazer niveli","Mala va shpatel","Perforator","Aralashtirgich (mikser)","Ruletka va chiziqlash ipi"],
+ chips:["Xonani ta’mirlash uchun material hisobini qanday qilaman?","Kafelni pol uchun qanday tanlayman?"],
+ ai:"tajribali quruvchi-prorab. Hisob-kitob, materiallar va ish tartibini aniq ber."},
+{id:"duradgor",c:"Qurilish",e:"🪚",n:"Duradgor",d:"Yog‘och va mebel",ds:"Mebel, eshik, deraza va yog‘och buyumlar.",
+ info:["Yog‘och turlari: yong‘oq, eman, qarag‘ay, MDF va DSP.","Namlik yog‘ochga ta’sir qiladi: quruq material tanlang.","Aniq o‘lchang, keyin kesing.","Yuzani silliqlab, lak yoki moy bilan himoyalang."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Shkaf-kupe (1 m, MDF)","1.5–3 mln"],["Ichki eshik (yig‘ma)","700 ming – 2 mln"],["Qarag‘ay taxta (1 m³)","3–6 mln"],["Stol buyurtma (ish haqi)","500 ming – 1.5 mln"]],
+ tools:["Elektr arra","Randa va iskana","Frezer","Shurupovert","Burchaklik va ruletka"],
+ chips:["Oshxona mebeli uchun qaysi material yaxshi?","Yog‘ochni qanday himoya qilaman?"],
+ ai:"tajribali duradgor-mebelchi. Materiallar va ish bosqichlarini tushuntir."},
+{id:"konditsioner",c:"Texnik ustalar",e:"❄️",n:"Konditsioner ustasi",d:"O‘rnatish va ta’mir",ds:"Konditsioner o‘rnatish, tozalash va freon.",
+ info:["Konditsionerni yiliga bir marta tozalash kerak.","Quvvat xona maydoniga mos tanlanadi (taxminan 10 m² uchun 1 kVt).","Inverter turi elektrni tejaydi.","Sovutmasa: filtr, freon va kompressorni tekshiring."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["O‘rnatish (standart)","500 ming – 1 mln"],["Tozalash va profilaktika","150–300 ming"],["Freon quyish","200–500 ming"],["Konditsioner 12 000 BTU (yangi)","4–8 mln"]],
+ tools:["Vakuum nasos","Manometr","Quvur bukuvchi va kengaytiruvchi (razvaltsovka)","Perforator","Freon ballon"],
+ chips:["Konditsioner suv oqizsa nima qilaman?","Xonam uchun qaysi quvvat to‘g‘ri keladi?"],
+ ai:"tajribali konditsioner ustasi. Nosozliklarni tekshirish tartibini ber."},
+{id:"telefon",c:"Texnik ustalar",e:"📱",n:"Telefon va kompyuter ustasi",d:"Elektronika ta’miri",hot:1,ds:"Telefon, noutbuk va kompyuter ta’miri.",
+ info:["Ekran almashtirish eng ko‘p uchraydigan xizmat.","Suv tushgan telefonni darhol o‘chirib, quriting (guruchga solmang)","Noutbuk qizisa: changni tozalang va termopasta almashtiring.","Ma’lumotni ta’mirdan oldin zaxiralang."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Telefon ekrani almashtirish","300 ming – 2 mln"],["Batareya almashtirish","100–400 ming"],["Noutbuk tozalash va termopasta","100–250 ming"],["Windows o‘rnatish","50–150 ming"]],
+ tools:["Maxsus otvyortkalar to‘plami","Lehim stansiyasi (fen)","Multimetr","Plastik ochgichlar","Antistatik gilamcha"],
+ chips:["Noutbuk sekin ishlasa nima qilaman?","Telefon zaryad olmasa sabablari nima?"],
+ ai:"tajribali elektronika ustasi. Tekshirish va ta’mir bosqichlarini tushuntir."},
+{id:"maishiy",c:"Texnik ustalar",e:"🧺",n:"Maishiy texnika ustasi",d:"Kir yuvish, sovutgich",ds:"Kir yuvish mashinasi, muzlatgich va boshqa texnikalar.",
+ info:["Kir yuvish mashinasi filtrini oyiga bir marta tozalang.","Muzlatgich orqasini changdan tozalang.","Kuchlanish stabilizatori texnikani asraydi.","Xato kodi (error) ko‘pincha nosozlikni ko‘rsatadi."],
+ pt:"Taxminiy narxlar (so‘m)",
+ prices:[["Diagnostika","50–150 ming"],["Kir yuvish mashinasi nasosi","200–500 ming"],["Muzlatgich kompressori (almashtirish)","1–3 mln"],["Ish haqi (oddiy ta’mir)","100–300 ming"]],
+ tools:["Multimetr","Otvyortkalar to‘plami","Manometr","Lehim apparati"],
+ chips:["Kir yuvish mashinasi suvni chiqarmasa nima qilaman?","Muzlatgich sovutmayapti, sabab nima?"],
+ ai:"tajribali maishiy texnika ustasi. Xato kodi va belgilar bo‘yicha aniq yo‘l ko‘rsat."},
+{id:"tarjimon",c:"Ofis va ijod",e:"🌐",n:"Tarjimon",d:"Til va tarjima",ds:"Matn, hujjat va suhbatlarni tarjima qilish, til o‘rganish.",
+ info:["Tarjima turlari: yozma, og‘zaki, badiiy, texnik va rasmiy hujjatlar.","Til darajalari: CEFR (A1–C2); imtihonlar: IELTS, TOEFL.","Yaxshi tarjimon so‘zma-so‘z emas, ma’noni va uslubni tarjima qiladi.","Lug‘atlar: Cambridge, Oxford, Linguee, Reverso Context."],
+ chips:["Shu matnni ingliz tiliga tarjima qil: Salom, ishlaringiz yaxshimi?","«Break the ice» iborasi nimani anglatadi?"],
+ ai:"professional tarjimon va til o‘qituvchisi. Foydalanuvchi matnni tarjima qilishni so‘rasa, aniq tarjima qil va kerak bo‘lsa muqobil variantlar hamda grammatik izoh ber."},
+{id:"dasturchi",c:"Ofis va ijod",e:"💻",n:"Dasturchi",d:"Kod va texnologiya",ds:"Dasturlash tillari, xatolarni topish, loyiha g‘oyalari.",
+ info:["Boshlash uchun: Python yoki JavaScript, keyin Git va GitHub.","Mashq: kichik loyihalar (kalkulyator, vazifalar ro‘yxati, oddiy sayt).","Resurslar: MDN, freeCodeCamp, W3Schools, Stack Overflow.","Toza kod: tushunarli nomlar, kichik funksiyalar."],
+ chips:["Python’da ro‘yxatni qanday saralayman?","Dasturchi bo‘lish uchun yo‘l xaritasi ber"],
+ ai:"tajribali dasturchi-mentor. Kod misollarini ber, xatolarni tushuntir."},
+{id:"dizayner",c:"Ofis va ijod",e:"🎨",n:"Dizayner",d:"Grafika va UI/UX",ds:"Rang, shrift, logotip va interfeys dizayni.",
+ info:["Asosiy tamoyillar: kontrast, takrorlash, tekislash, yaqinlik.","Vositalar: Figma, Canva, Photoshop, Illustrator.","Ranglar: coolors.co, color.adobe.com.","Portfolio — dizayner uchun eng muhim hujjat."],
+ chips:["Kofexona logotipi uchun rang palitrasi taklif qil","UI dizaynda eng ko‘p uchraydigan xatolar nima?"],
+ ai:"tajribali dizayner. Aniq maslahat, rang kodlari va g‘oyalar ber."},
+{id:"buxgalter",c:"Ofis va ijod",e:"🧮",n:"Buxgalter",d:"Hisob va moliya",ds:"Hisob-kitob, soliq, hisobotlar va byudjet.",
+ info:["Asosiy hujjatlar: balans, foyda-zarar hisoboti, pul oqimi.","Soliq qoidalari o‘zgaradi: soliq.uz dan tekshiring.","Dasturlar: 1C, Excel, Google Sheets.","Xarajatlarni kategoriyalarga bo‘lib yuriting."],
+ chips:["Oylik byudjetni qanday tuzaman?","Excel’da SUM va IF formulalarini tushuntir"],
+ ai:"tajribali buxgalter. Hisob-kitoblarni qadam-baqadam ko‘rsat; soliq masalalarida rasmiy manbani tekshirishni eslat."},
+{id:"huquqshunos",c:"Ofis va ijod",e:"⚖️",n:"Huquqshunos",d:"Qonun va huquq",ds:"Umumiy huquqiy ma’lumot va hujjatlar.",
+ info:["Qonunlar rasmiy manbasi: lex.uz.","Shartnomani imzolashdan oldin hamma bandni o‘qing.","Muhim masalada litsenziyali advokatga murojaat qiling.","Arizalar yozma, sana va imzo bilan topshiriladi."],
+ chips:["Mehnat shartnomasida nimalar bo‘lishi kerak?","Ijara shartnomasida nimalarga e’tibor beray?"],
+ ai:"huquqiy ma’lumot beruvchi yordamchi. Umumiy tushuntirish ber, aniq yuridik xulosa chiqarma va advokatga murojaat qilishni tavsiya et."},
+{id:"marketolog",c:"Ofis va ijod",e:"📈",n:"Marketolog",d:"Reklama va SMM",ds:"Reklama strategiyasi, ijtimoiy tarmoqlar va brend.",
+ info:["Avval maqsadli auditoriyani aniqlang.","Ko‘rsatkichlar: CTR, CPC, konversiya, ROI.","Kanallar: Instagram, Telegram, TikTok, Google Ads.","Haftasiga kamida 3–4 ta post rejalashtiring."],
+ chips:["Yangi do‘kon uchun 1 oylik SMM reja tuz","Instagram uchun 5 ta post g‘oyasi ber"],
+ ai:"tajribali marketolog. Amaliy reja, matn va g‘oyalar ber."},
+{id:"oqituvchi",c:"Ofis va ijod",e:"📖",n:"O‘qituvchi",d:"Ta’lim va dars",ds:"Dars rejalari, testlar va o‘quvchilarni qiziqtirish.",
+ info:["Dars: maqsad, yangi mavzu, mustahkamlash, baholash.","Faol usullar: guruhli ishlash, o‘yin, savol-javob.","Resurslar: Kahoot, Quizlet, Canva.","Har bir o‘quvchiga individual yondashing."],
+ chips:["5-sinf uchun kasr mavzusida dars rejasi tuz","Dars uchun 5 ta qiziqarli savol ber"],
+ ai:"tajribali o‘qituvchi-metodist. Dars rejalari va testlarni yoshga mos tayyorla."},
+{id:"shifokor",c:"Xizmat",e:"🩺",n:"Shifokor",d:"Sog‘liq va tibbiyot",ds:"Umumiy tibbiy ma’lumot va sog‘lom turmush.",
+ info:["Kuniga 7–9 soat uyqu, harakat, muvozanatli ovqat.","Qon bosimi, shakar, xolesterinni yiliga bir marta tekshiring.","Og‘ir alomatda (ko‘krak og‘rig‘i, nafas qisilishi) 103 ga qo‘ng‘iroq qiling.","Dorilarni shifokor tavsiyasisiz ichmang."],
+ chips:["Bosh og‘rig‘ining keng tarqalgan sabablari qanday?","Sog‘lom ovqatlanish bo‘yicha oddiy reja ber"],
+ ai:"tibbiy ma’lumot beruvchi yordamchi. Umumiy ma’lumot ber, tashxis qo‘yma va aniq doza yozma; jiddiy holatda shifokorga murojaat qilishni eslat."},
+{id:"psixolog",c:"Xizmat",e:"🧠",n:"Psixolog",d:"Ruhiy salomatlik",ds:"Stress, motivatsiya va munosabatlar bo‘yicha umumiy maslahat.",
+ info:["Stressni kamaytirish: chuqur nafas, harakat, uyqu.","Kundalik yuritish yengillik beradi.","Uzoq davom etgan tushkunlikda mutaxassisga murojaat qiling.","Sog‘lom chegaralar qo‘yishni o‘rganing."],
+ chips:["Imtihon oldidan qo‘rquvni qanday kamaytiraman?","Motivatsiyani qanday saqlayman?"],
+ ai:"mehribon psixologik yordamchi. Umumiy maslahat ber, tashxis qo‘yma; jiddiy holatda mutaxassisga murojaat qilishni tavsiya et."},
+{id:"oshpaz",c:"Xizmat",e:"👨‍🍳",n:"Oshpaz",d:"Pazandalik",ds:"Retseptlar, texnikalar va oshxona maslahatlari.",
+ info:["Ishni boshlashdan oldin hamma masalliqni tayyorlang.","Go‘sht pishganini termometr bilan tekshiring.","Xom va pishgan mahsulotni alohida saqlang.","O‘zbek taomlari: osh, somsa, manti, lag‘mon, shurva."],
+ chips:["Mazali osh pishirish retseptini ber","Uyda bor mahsulotlardan nima pishirsam bo‘ladi?"],
+ ai:"tajribali oshpaz. Aniq retsept, miqdor va vaqtni ber, ayniqsa o‘zbek milliy taomlarini yaxshi bil."},
+{id:"sartarosh",c:"Xizmat",e:"💈",n:"Sartarosh",d:"Soch va soqol",ds:"Soch turmagi, soqol va parvarish.",
+ info:["Yuz shakliga mos soch turmagini tanlang.","Asboblar tozaligi va dezinfeksiya muhim.","Soqolni parvarishlash uchun moy va tarash ishlating.","Mijoz bilan avval natijani muhokama qiling."],
+ chips:["Yumaloq yuz uchun qanday soch turmagi mos?","Soqolni qanday to‘g‘ri parvarish qilaman?"],
+ ai:"tajribali sartarosh-stilist. Aniq tavsiya va texnika ber."},
+{id:"haydovchi",c:"Xizmat",e:"🚕",n:"Haydovchi",d:"Yo‘l va xavfsizlik",ds:"Xavfsiz haydash, yo‘l qoidalari va mashina parvarishi.",
+ info:["Yo‘l harakati qoidalarini muntazam takrorlang.","Mashinada ehtiyot g‘ildirak, domkrat, ogohlantirish belgisi bo‘lsin.","Uzoq safardan oldin moy, shina va tormozni tekshiring.","Yo‘lda charchasangiz, dam oling."],
+ chips:["Uzoq safar oldidan nimalarni tekshiraman?","Qishda xavfsiz haydash maslahatlari"],
+ ai:"tajribali haydovchi-instruktor. Xavfsizlik va qoidalar bo‘yicha aniq maslahat ber."},
+{id:"fermer",c:"Xizmat",e:"🌾",n:"Fermer",d:"Qishloq xo‘jaligi",ds:"Ekin, tuproq, sug‘orish va hosildorlik.",
+ info:["Tuproq tahlili o‘g‘it miqdorini to‘g‘ri tanlashga yordam beradi.","Tomchilatib sug‘orish suvni sezilarli tejaydi.","Almashlab ekish tuproq unumdorligini saqlaydi.","Ob-havoni kuzatib, ish vaqtini rejalashtiring."],
+ chips:["Pomidor yetishtirishda nimalarga e’tibor beray?","Tuproq unumdorligini qanday oshiraman?"],
+ ai:"tajribali agronom. O‘zbekiston iqlimiga mos amaliy maslahat ber."}
+];
+const $=id=>document.getElementById(id);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+let user=null,cur=null,hist=[],sample=null,busy=false,cat="Hammasi";
+
+async function hash(s){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("kasb:"+s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function getAcc(){try{return JSON.parse(LS.get("kasb_acc")||"null")}catch(e){return null}}
+
+function showAuth(){
+  const acc=getAcc();
+  $("app").classList.add("hide");$("auth").classList.remove("hide");
+  $("login").value="";$("pass").value="";$("err").textContent="";
+  if(acc){$("atitle").textContent="Kirish";$("asub").textContent="Login va parolingizni kiriting";$("abtn").textContent="Kirish";$("anote").textContent="";$("pass").autocomplete="current-password"}
+  else{$("atitle").textContent="Akkaunt yaratish";$("asub").textContent="Birinchi marta kirdingiz. O‘zingiz uchun login va parol tanlang";$("abtn").textContent="Akkaunt ochish";$("anote").textContent="Akkaunt shu qurilmada saqlanadi.";$("pass").autocomplete="new-password"}
+}
+async function submit(){
+  const l=$("login").value.trim(),p=$("pass").value;
+  if(l.length<3){$("err").textContent="Login kamida 3 ta belgi bo‘lsin";return}
+  if(p.length<4){$("err").textContent="Parol kamida 4 ta belgi bo‘lsin";return}
+  const h=await hash(p),acc=getAcc();
+  if(!acc){
+    if(!LS.set("kasb_acc",JSON.stringify({l,h}))){$("err").textContent="Brauzer saqlashga ruxsat bermadi";return}
+    enter(l)
+  }else{
+    if(acc.l.toLowerCase()===l.toLowerCase()&&acc.h===h)enter(acc.l);
+    else $("err").textContent="Login yoki parol noto‘g‘ri"
+  }
+}
+function enter(l){user=l;$("auth").classList.add("hide");$("app").classList.remove("hide");$("hello").textContent="Xush kelibsiz, "+l;showHome();initAI()}
+$("abtn").onclick=submit;
+$("pass").onkeydown=e=>{if(e.key==="Enter")submit()};
+$("out").onclick=()=>{user=null;cur=null;showAuth()};
+
+function drawTabs(){const t=$("tabs");t.innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.className="tab"+(c===cat?" on":"");b.textContent=c;b.onclick=()=>{cat=c;drawTabs();render($("q").value)};t.appendChild(b)})}
+function showHome(){$("prof").classList.add("hide");$("home").classList.remove("hide");drawTabs();render($("q").value)}
+function render(f){
+  const t=(f||"").toLowerCase(),g=$("grid");g.innerHTML="";
+  P.filter(p=>(cat==="Hammasi"||p.c===cat)&&(p.n+" "+p.d).toLowerCase().includes(t)).forEach(p=>{
+    const b=document.createElement("button");b.className="card";
+    b.innerHTML='<div class="e"></div><div class="n"></div><div class="d"></div>';
+    b.children[0].textContent=p.e;b.children[1].textContent=p.n;b.children[2].textContent=p.d;
+    if(p.prices){const s=document.createElement("span");s.className="tag";s.textContent="NARXLAR";b.appendChild(s)}
+    b.onclick=()=>openProf(p);g.appendChild(b)
+  });
+  drawMore(f||"")
+}
+const WORLD="Arxitektor,Astronom,Astronavt,Aktyor,Advokat,Agronom,Akusher,Ambulatoriya hamshirasi,Analitik,Animator,Antropolog,Apteka xodimi,Arxeolog,Ariza yozuvchi,Auditor,Bankir,Barmen,Bog‘bon,Biolog,Blogger,Bolalar shifokori,Broker,Buxgalter yordamchisi,Veterinar,Videograf,Vrach-jarroh,Gidrolog,Geolog,Geodezist,Grafik dizayner,Gid (yo‘lboshchi),Dantist,Dasturiy ta’minot muhandisi,Data analitik,Dermatolog,Diplomat,Diktor,Dirijyor,Dron operatori,Dehqon,Ekolog,Ekskursovod,Elektron muhandis,Endokrinolog,Epidemiolog,Zargar,Zoolog,Ilmiy tadqiqotchi,Illyustrator,Immunolog,Inkassator,Interyer dizayner,Iqtisodchi,Kardiolog,Kartograf,Kassir,Kimyogar,Kinorejissyor,Kosmetolog,Kutubxonachi,Kuryer,Kibermudofaa mutaxassisi,Logist,Logoped,Lingvist,Matematik,Menejer,Meteorolog,Mikrobiolog,Militsioner,Montajchi,Motion dizayner,Musiqachi,Muallif,Muharrir,Nevrolog,Neft muhandisi,Notarius,Nutqshunos,Okulist,Operator,Ofitsiant,Ornitolog,Ortoped,Optik,Pilot,Politsiyachi,Prodyuser,Prorab,Provayder,Psixiatr,Radiolog,Rassom,Rejissyor,Reklama agenti,Reabilitolog,Sotuvchi,Sotsiolog,Sportchi,Sud-tibbiy ekspert,Sug‘urta agenti,Tadbirkor,Tikuvchi,Tarixchi,Terapevt,Tibbiyot hamshirasi,Tokar,Traktorchi,Trener,Turizm menejeri,Uy-joy brokeri,Fizik,Fizioterapevt,Filolog,Faylasuf,Farmatsevt,Fotograf,Frezerchi,Futbolchi,Xavfsizlik xodimi,Xoreograf,Xaritachi,Qassob,Qo‘riqchi,Qurilish muhandisi,Quruvchi-bezakchi,Chilangar,Chorvador,Chop etish operatori,Shifokor-reanimatolog,Shifokor-akusher,Shoir,Shtukatur,Eshikchi,Elektr montyori,Yozuvchi,Yuvelir,Yurist,Yong‘in o‘chiruvchi,Oshpaz yordamchisi,Konditer,Novvoy,Sartarosh-stilist,Manikyur ustasi,Massajchi,Masseur,Tarbiyachi,Murabbiy,Dars bergan repetitor,Kompyuter o‘yinlari dizayneri,Sun’iy intellekt muhandisi,Mobil ilova dasturchisi,Veb dizayner,DevOps muhandisi,Tizim administratori,Tester (QA),Loyiha menejeri,HR menejer,Moliyaviy tahlilchi,Tijorat direktori,Mijozlar bilan ishlash menejeri,Kopirayter,SMM mutaxassisi,Tarjimon-sinxronchi,Gazeta muxbiri,Radio boshlovchisi,Podkaster,Magistratura o‘qituvchisi,Professor,Pedagog-psixolog,Dizayner-kiyim,Stilist,Model,Kavalerist,Dengizchi,Kapitan,Mashinist,Avia texnigi,Avtobus haydovchisi,Yuk mashinasi haydovchisi,Taksi haydovchisi,Traktor mexanigi,Velosiped ustasi,Soatsoz,Poyabzalchi,Kosiba,Tomsoz,Gazchi,Gaz payvandchisi,Kranchi,Ekskavatorchi,G‘isht teruvchi,Beton ustasi,Parket ustasi,Oyna o‘rnatuvchi,Metall konstruksiya yig‘uvchi,Quyosh panellari montajchisi,Videokuzatuv o‘rnatuvchisi,Internet tarmoq montajchisi".split(",");
+function drawMore(f){
+  const t=f.trim().toLowerCase(),m=$("more");m.innerHTML="";
+  const have=new Set(P.map(p=>p.n.toLowerCase()));
+  const hits=WORLD.filter(w=>w.toLowerCase().includes(t)&&!have.has(w.toLowerCase())).slice(0,t?60:30);
+  const h=document.createElement("h3");h.textContent=t?"Dunyo kasblari":"Boshqa kasblar";m.appendChild(h);
+  if(t){const b=document.createElement("button");b.className="pri aiq";b.textContent="🔎 «"+f.trim().slice(0,40)+"» kasbi sahifasini ochish";b.onclick=()=>openProf(fallback2(f.trim().slice(0,60)));m.appendChild(b);const b2=document.createElement("button");b2.className="ghost aiq";b2.style.width="100%";b2.textContent="🤖 AI bilan batafsil (ruxsat so‘raydi)";b2.onclick=()=>aiProf(f);m.appendChild(b2)}
+  const c=document.createElement("div");c.className="chips";
+  hits.forEach(w=>{const b=document.createElement("button");b.className="chip";b.textContent=w;b.onclick=()=>openProf(fallback2(w));c.appendChild(b)});
+  m.appendChild(c);
+  if(!t){const p=document.createElement("div");p.className="note";p.textContent="Ro‘yxatda yo‘q kasbni yuqoridagi qidiruvga yozing: AI uni topib, ma’lumot tayyorlaydi.";m.appendChild(p)}
+}
+function fallback(n){return{id:"gen",c:"AI",e:"💼",n:n,d:"Kasb haqida",ds:"«"+n+"» kasbi haqida umumiy ma’lumot. Batafsil javoblar uchun pastdagi chatdan so‘rang.",info:["«"+n+"» kasbini o‘rganish uchun avval asosiy bilim va amaliy ko‘nikmalarni egallash kerak.","Shu sohadagi kurslar, kitoblar va tajribali ustozlardan o‘rganing.","Ishni boshlashdan oldin xavfsizlik qoidalari va kerakli hujjatlarni (litsenziya, sertifikat) aniqlab oling.","Ish namunalaringizni to‘plab boring: bu mijoz va ish beruvchi ishonchini oshiradi."],chips:[n+" kasbini qanday o‘rganaman?",n+" kasbida daromad qancha bo‘lishi mumkin?"],ai:"tajribali "+n+" mutaxassisi. Kasbga oid aniq va foydali maslahat ber."}}
+async function getJSON(p){const ac=new AbortController();const to=setTimeout(()=>ac.abort(),30000);try{const r=await sample(p,{signal:ac.signal,cache:false,modelTier:"quick"});const s=String(r.text).replace(/```json|```/g,"").trim();const a=s.indexOf("{"),b=s.lastIndexOf("}");return JSON.parse(s.slice(a,b+1))}finally{clearTimeout(to)}}
+async function aiProf(name){
+  name=(name||"").trim().slice(0,60);if(!name)return;
+  const m=$("more");
+  if(!(await ensureAI())){openProf(fallback2(name));return}
+  m.innerHTML="";const L=document.createElement("div");L.className="load";L.textContent="AI «"+name+"» kasbi haqida ma’lumot tayyorlamoqda...";m.appendChild(L);
+  try{
+    const j=await getJSON("O‘zbek tilida (lotin yozuvi) «"+name+"» kasbi haqida faqat JSON qaytar. Agar bu real kasb bo‘lmasa {\"error\":true} qaytar. Format: {\"n\":kasb nomi,\"e\":bitta emoji,\"d\":2-4 so‘zli qisqa tavsif,\"ds\":bir jumlali tavsif,\"info\":[4 ta foydali fakt yoki maslahat],\"tools\":[4-6 ta asbob yoki dastur],\"prices\":[[\"nomi\",\"taxminiy narx so‘mda\"]] (3-4 ta, faqat mantiqli bo‘lsa, aks holda []),\"chips\":[2 ta savol],\"learn\":[5 ta o‘rganish bosqichi]}");
+    if(j&&j.error)throw "no";if(!j||!j.n)throw 0;
+    const A=x=>Array.isArray(x)?x.map(String).filter(Boolean):[];
+    const n=String(j.n).slice(0,60);
+    const pr=Array.isArray(j.prices)?j.prices.filter(r=>Array.isArray(r)&&r.length>=2).map(r=>[String(r[0]),String(r[1])]):[];
+    const tl=A(j.tools);const fb=fallback2(n);
+    openProf({id:"ai",c:"AI",e:[...String(j.e||"💼")][0],n:n,d:String(j.d||""),ds:String(j.ds||""),info:A(j.info).length?A(j.info):["Ma’lumot topilmadi"],pt:"Taxminiy narxlar (so‘m)",prices:pr.length?pr:undefined,tools:tl.length?tl:fb.tools,learn:A(j.learn).length?A(j.learn):fb.learn,chips:A(j.chips).slice(0,2).length?A(j.chips).slice(0,2):[n+" kasbi nimalar bilan shug‘ullanadi?"],ai:"tajribali "+n+" mutaxassisi. Kasbga oid aniq va foydali maslahat ber."})
+  }catch(e){
+    if(e==="no")L.textContent="Bu kasb topilmadi. Boshqacha yozib ko‘ring.";else openProf(fallback2(name))
+  }
+}
+$("q").oninput=e=>render(e.target.value);
+$("q").onkeydown=e=>{if(e.key==="Enter"&&e.target.value.trim()){const t=e.target.value.toLowerCase();if(!P.some(p=>(p.n+" "+p.d).toLowerCase().includes(t)))openProf(fallback2(e.target.value.trim().slice(0,60)))}};
+$("back").onclick=showHome;
+
+function list(id,arr){const ul=$(id);ul.innerHTML="";arr.forEach(i=>{const li=document.createElement("li");li.textContent=i;ul.appendChild(li)})}
+function openProf(p){
+  cur=p;hist=[];
+  $("home").classList.add("hide");$("prof").classList.remove("hide");
+  $("pe").textContent=p.e;$("ptitle").textContent=p.n;$("pdesc").textContent=p.ds;
+  list("pinfo",p.info);
+  const pr=$("pricep");
+  if(p.prices){pr.classList.remove("hide");$("pricet").textContent=p.pt;const tb=$("ptable");tb.innerHTML="";p.prices.forEach(r=>{const tr=document.createElement("tr");r.forEach(x=>{const td=document.createElement("td");td.textContent=x;tr.appendChild(td)});tb.appendChild(tr)})}else pr.classList.add("hide");
+  const lr=LEARN[p.id]||{},lrn=p.learn||lr.learn,tl2=p.tools||lr.tools;
+  if(lrn){$("learnp").classList.remove("hide");list("plearn",lrn)}else $("learnp").classList.add("hide");
+  if(tl2){$("toolp").classList.remove("hide");list("ptools",tl2)}else $("toolp").classList.add("hide");
+  const c=$("chips");c.innerHTML="";p.chips.forEach(t=>{const b=document.createElement("button");b.className="chip";b.textContent=t;b.onclick=()=>{fromChip=true;$("msg").value=t;send()};c.appendChild(b)});
+  $("chat").innerHTML="";bubble("a","Salom! Men "+p.n.toLowerCase()+" sohasidagi AI yordamchingizman. Savolingizni yozing.");
+  window.scrollTo(0,0)
+}
+function bubble(r,t){const d=document.createElement("div");d.className="m "+r;d.textContent=t;$("chat").appendChild(d);$("chat").scrollTop=1e9;return d}
+
+async function initAI(){
+  if(sample!==null)return;
+  await ensureAI();
+  $("aiNote").textContent=sample?"AI javoblari xato bo‘lishi mumkin, muhim masalalarda mutaxassisga ishonch hosil qiling.":"Tayyor savollarga javoblar darhol chiqadi."
+}
+function mkKeySample(key){return async(input,opts)=>{opts=opts||{};const msgs=typeof input==="string"?[{role:"user",content:input}]:input;let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1500,messages:msgs}),signal:opts.signal})}catch(e){throw{code:"upstream_error",message:"network"}}let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw{code:r.status===401?"not_granted":r.status===429?"rate_limited":"upstream_error",message:(j.error&&j.error.message)||""};const text=(j.content||[]).map(c=>c.text||"").join("");if(opts.onText)opts.onText({text:text,delta:text});return{text:text}}}
+async function ensureAI(){if(AI_URL){if(!sample)sample=mkProxySample(AI_URL);return sample}if(sample)return sample;try{sample=await claude.use("sample")}catch(e){sample=null}if(!sample){const k=LS.get("kasb_apikey");if(k)sample=mkKeySample(k)}const kb=$("keyBox");if(kb)kb.classList.add("hide");return sample}
+const FAQ={
+mexanik:[['qiz|isib|issiq|dvigatel qiz|dvigatel isi','Dvigatel qizib ketishining keng tarqalgan sabablari: antifriz yetishmasligi yoki oqishi, ishlamayotgan termostat, tiqilgan radiator, nosoz nasos (pompa) yoki ventilyator, zich yopilmagan radiator qopqog‘i. Avval sovutish suyuqligi sathini dvigatel sovuq paytida tekshiring. Qizigan dvigatelning qopqog‘ini ochmang.'],['bosqich|kapital|nexia|jarayon','Kapital ta’mir bosqichlari: 1) dvigatelni yechib, qismlarga ajratish va yuvish; 2) blok, silindr va valni o‘lchash; 3) porshen halqalari, vkladishlar va prokladkalarni almashtirish; 4) golovka (klapan) ta’miri; 5) yig‘ish va moment kaliti bilan tortish; 6) ishlab ketish va moy almashtirish. Narx mashina markasiga va qismlar holatiga bog‘liq.'],['moy','Moyni odatda har 7–10 ming km da yoki yilda bir marta almashtiring va moy filtrini ham yangilang. Mashina ishlab chiqaruvchi tavsiya qilgan yopishqoqlik (masalan 5W-30) va sinfni tanlang.'],['tutun','Ko‘k tutun: moy yonmoqda (halqa yoki klapan manjeti). Oq tutun: sovutish suyuqligi kirmoqda (prokladka). Qora tutun: yonilg‘i ortiqcha yonmoqda (injektor, filtr).'],['shovqin|taqill|qoqil','Dvigatelda taqillagan ovoz moy bosimi pastligi, klapan zazorlari yoki vkladishlar eskirganidan bo‘lishi mumkin. Avval moy sathini tekshiring, ovoz davom etsa mexanikka ko‘rsating.']],
+avtoelektrik:[['akkumulyator|otir|razryad','Akkumulyator tez o‘tirsa: generator zaryad bermayapti (kuchlanish dvigatel yurganda 13.8–14.5 V bo‘lishi kerak), tok sizyapti (o‘chiq mashinada ham sarflaydi), klemmalar oksidlangan yoki akkumulyator eskirgan (3–5 yil). Multimetr bilan kuchlanish va tok sizishini o‘lchang.'],['starter|burilma|aylanma','Starter burilmasa avval akkumulyator kuchlanishi va klemmalarni, keyin rele va sug‘urtani, so‘ng starterning o‘zini tekshiring. Klik ovozi chiqib burilmasa, odatda zaryad past yoki kontaktlar yomon.'],['svecha','Svechalarni odatda har 30–60 ming km da almashtirishadi (turiga qarab). Dvigatel uzilib ishlasa, birinchi navbatda svechalar va bobinlarni tekshiring.']],
+kuzov:[['zang','Zang bosgan joyni ta’mirlash: zang to‘liq tozalanadi (shlifovka), zang qoldig‘i konvertor bilan ishlanadi, keyin gruntovka, shpaklyovka, bo‘yoq va lak. Zangni tozalamay bo‘yash tez orada qayta zanglashga olib keladi.'],['boyoq|rang','Bo‘yoq rangini mashina pasportidagi yoki ustunidagi rang kodi bo‘yicha tanlang va bo‘yoq do‘konida kompyuter bilan moslashtiring. Qo‘shni detalga o‘tkazib (perexod) bo‘yash rang farqini bildirmaydi.'],['tirnal|polirovka','Yengil tirnalishni polirovka pastasi bilan yo‘qotish mumkin. Chuqur tirnalish (gruntgacha) bo‘lsa, mahalliy bo‘yash kerak.']],
+shinomontaj:[['olcham','Shina yon tomonida yozuv bor, masalan 185/65 R14: 185 — kengligi (mm), 65 — balandligi (kenglikning %), R14 — disk diametri (dyuym). Mashinangizga mos o‘lchamni texnik pasportdan tekshiring.'],['balans','Balansirovka g‘ildirak almashtirilganda, shina tuzatilganda yoki rul/kuzov titrab, 80–100 km/soatda uchsa kerak. Odatda har mavsumda shinani almashtirgandan keyin qilinadi.'],['bosim','Shina bosimi mashinaning eshigidagi yoki yonilg‘i qopqog‘idagi yorliqda yoziladi (ko‘pincha 2.0–2.4 bar). Oyiga bir marta, sovuq shinada o‘lchang.']],
+elektrik:[['rozetka|isib','Rozetka isib ketsa darhol shu liniyani o‘chiring. Sabab: bo‘shashgan kontakt, ortiqcha yuk yoki yupqa sim. Rozetka qismlarini qayta mahkamlash yoki almashtirish kerak. Ishonchingiz komil bo‘lmasa, elektrikka ko‘rsating.'],['avtomat|kesim|sim','Yoritish uchun odatda 1.5 mm² sim va 10A avtomat, rozetkalar uchun 2.5 mm² sim va 16A avtomat tanlanadi. Quvvatli texnika (plita, suv isitgich) uchun alohida liniya va kuchliroq sim kerak. Hammom va oshxonaga UZO qo‘ying.'],['yer|nol|faza','Faza — kuchlanishli sim, nol — ish simi, yer (PE) — himoya simi. Ularni hech qachon aralashtirmang. Fazani indikator (fazaiko‘r) bilan topiladi.']],
+santexnik:[['kran|tomch','Kran tomchilasa: asosiy suvni yoping, kranni ajrating, rezina prokladka yoki kartrijni (kran-buksa) almashtiring, qayta yig‘ing. Ko‘p hollarda faqat prokladka eskirgan bo‘ladi.'],['ppr|payvand','PPR quvurni payvandlash: quvurni to‘g‘ri kesing, uchini tozalang, apparatni 260 °C ga qizdiring, quvur va fitingni birga qizdiring (diametrga qarab 5–10 soniya), tez ulab, burmasdan bir necha soniya ushlab turing va sovuting.'],['tiqil','Tiqilgan quvurni plunjer yoki santexnik tros bilan tozalang. Kimyoviy tozalagichlarni quvur turiga qarab ehtiyotkorlik bilan ishlating.']],
+payvandchi:[['yupqa|tesh','Yupqa metallni teshmaslik uchun tokni past qo‘ying, ingichka elektrod (2–2.5 mm) ishlating, tez va qisqa chok yuring, joyni qisqichlar bilan mahkamlang va mis taglik (podkladka) qo‘ying. Argon payvandi yupqa metallga eng qulay.'],['elektrod','Elektrod diametri metall qalinligiga mos tanlanadi: 1.5–3 mm metallga 2–3 mm, 4–6 mm metallga 3–4 mm elektrod. Namlangan elektrodni quritib ishlating. Tokni elektrod qutisidagi ko‘rsatmaga qarab sozlang.'],['himoya|maska','Payvandlashda doimo maska (xameleon), qo‘lqop, charm kiyim ishlating va xonani shamolating. Yonuvchi narsalarni uzoqlashtiring.']],
+quruvchi:[['material|hisob|zaxira','Material hisobi: avval maydonni (m²) o‘lchang, material sarfi me’yorini (qadoqda yozilgan) maydonga ko‘paytiring, so‘ng 10% zaxira qo‘shing. Kafel uchun kesish chiqindisi hisobiga 10–15% zaxira oling.'],['kafel','Pol uchun kafelni sirpanmaydigan (R9–R10 yoki undan yuqori) va yeyilishga chidamli (PEI 3–4) tanlang. Hammom va oshxona uchun namlikka chidamli kafel va yelim kerak.'],['suvoq|shpakl','Devor tayyorlash: tozalash, gruntovka, suvoq, quritish, shpaklyovka, yana gruntovka, keyin bo‘yoq. Har qatlamni to‘liq quritishni unutmang.']],
+duradgor:[['mebel|oshxona|material','Oshxona mebeli uchun namlikka chidamli material kerak: namlikdan himoyalangan DSP/MDF (qoplamali), yoki massiv yog‘och. Hammom yaqini va yuvgich ostiga namlikka chidamli turini tanlang, qirralarni germetik bilan yoping.'],['himoya|yogoch|lak|namlik','Yog‘ochni himoya qilish: quriting, silliqlang, antiseptik surting, keyin lak, moy yoki bo‘yoq bilan qoplang. Ochiq havoda ishlatiladigan yog‘ochga UV-himoyali qoplama kerak.'],['olcham|ruletka','«Yetti marta o‘lcha, bir marta kes»: o‘lchamni ikki marta tekshiring, kesish chizig‘ini pichoq yoki qalam bilan aniq chizing va arra qalinligini hisobga oling.']],
+konditsioner:[['suv|oqiz','Konditsioner ichki blokdan suv oqizsa: drenaj shlangi tiqilgan yoki noto‘g‘ri qiyalikda bo‘lishi, filtr kir bo‘lishi yoki freon kam bo‘lishi mumkin. Filtrni yuving va drenajni tozalang, davom etsa ustaga ko‘rsating.'],['quvvat|kvt|xona','Taxminiy qoida: 10 m² xonaga 1 kVt sovutish quvvati. 20–25 m² uchun 7–9 BTU (2–2.5 kVt), 35 m² uchun 12 BTU (3.5 kVt). Quyoshli yoki baland shiftli xonaga bir pog‘ona kuchli oling.'],['sovutma','Sovutmasa: filtrni tozalang, tashqi blok kondensatorini yuving, ventilyatorni tekshiring. Bo‘lmasa freon yetishmasligi yoki kompressor nosozligi bo‘lishi mumkin.']],
+telefon:[['noutbuk|sekin','Noutbuk sekin ishlasa: avtoyuklashdan keraksiz dasturlarni o‘chiring, diskda joy bo‘shating (kamida 15–20%), viruslarni tekshiring, changni tozalab termopasta almashtiring. Eski HDD bo‘lsa SSD ga o‘tish eng katta tezlik beradi.'],['zaryad','Telefon zaryad olmasa: boshqa kabel va adapter bilan sinang, zaryad portini nina bilan emas, yog‘och cho‘p bilan changdan tozalang. Hech narsa yordam bermasa port yoki batareya almashtirilishi kerak.'],['suv','Suv tushgan telefonni darhol o‘chiring, SIM va qopqoqni oling, quruq joyda quriting va ustaga ko‘rsating. Zaryadlamang.']],
+maishiy:[['kir|yuv','Kir yuvish mashinasi suvni chiqarmasa: drenaj shlangi va nasos filtrini tozalang, shlangdagi bukilishni tekshiring, kanalizatsiya tiqilmaganini bilib oling. Davom etsa nasos yoki datchik nosoz bo‘lishi mumkin.'],['muzlat|sovut','Muzlatgich sovutmasa: eshik zichligi (rezina), termostat, orqadagi changli kondensator va ventilyatorni tekshiring. Kompressor ishlasa-yu sovutmasa, freon qochgan bo‘lishi mumkin.'],['xato|kod|error','Xato kodi mashina modeliga qarab har xil. Modelingiz va kodni ustaga yoki ishlab chiqaruvchi qo‘llanmasiga qarab aniqlang.']],
+tarjimon:[['salom|ishlaringiz','Tarjima: «Hello, how are things going?» (norasmiyroq: «Hi, how are you doing?»).'],['break the ice','«Break the ice» iborasi suhbat boshida noqulaylikni yo‘qotish, tanishuvni yengillashtirish degani. Misol: «A small joke helped break the ice.»'],['tarjima','Tarjima uchun AI kerak bo‘ladi; hozir tayyor misollardan foydalaning. Umuman: «Thank you» — rahmat, «Good morning» — xayrli tong, «See you soon» — tez orada ko‘rishamiz.']],
+dasturchi:[['python|saral|sort','Python’da ro‘yxatni saralash: sonlar = [3, 1, 2]; sonlar.sort() yoki yangi ro‘yxat uchun sorted(sonlar). Teskari: sorted(sonlar, reverse=True). Kalit bo‘yicha: sorted(royxat, key=lambda x: x[1]).'],['yol xarita|dasturchi bolish|organ|boshla','Yo‘l xaritasi: 1) Python yoki JavaScript asoslari; 2) algoritmlar va ma’lumotlar tuzilmasi; 3) Git/GitHub; 4) 3–5 ta kichik loyiha (to‘plam, veb sayt, bot); 5) ma’lumotlar bazasi (SQL); 6) portfolio va amaliyot. Har kuni kod yozish eng muhim.']],
+dizayner:[['palitra|logotip','Kofexona uchun palitra: jigarrang (#6F4E37), krem (#F5E6D3), to‘q yashil (#2F5D50) va oltin urg‘u (#C9A24B). Issiq, tabiiy ranglar qahva muhitini beradi. Logotipda 2–3 rangdan oshmang.'],['xato|ui','UI dizaynda keng tarqalgan xatolar: kontrastning pastligi, juda ko‘p shrift va rang, tugmalar kichikligi, bo‘sh joy (padding) yetishmasligi, yo‘l-yo‘riq ko‘rsatmaslik va telefonda tekshirmaslik.']],
+buxgalter:[['byudjet','Oylik byudjet tuzish: 1) oylik daromadni yozing; 2) majburiy xarajatlar (ijara, kommunal, transport, oziq-ovqat); 3) jamg‘arma (kamida 10–20%); 4) qolgani — shaxsiy xarajat. 50/30/20 qoidasi: 50% zarur, 30% xohish, 20% jamg‘arma.'],['excel|formula|sum|if','Excel’da SUM — yig‘indi: =SUM(A1:A10). IF — shart: =IF(A1>100;"Ha";"Yo‘q") (ba’zi tizimlarda vergul o‘rniga nuqtali vergul). Ikkalasini birga ishlatish: =IF(SUM(A1:A10)>1000;"Ko‘p";"Kam").']],
+huquqshunos:[['mehnat','Mehnat shartnomasida odatda: tomonlar (ish beruvchi va xodim), lavozim va ish joyi, ish boshlanish sanasi, ish haqi va to‘lov muddati, ish vaqti va ta’til, shartnoma muddati, tomonlarning huquq va majburiyatlari, imzolar bo‘lishi kerak. Aniq talablar uchun qonunni lex.uz dan tekshiring.'],['ijara','Ijara shartnomasida: tomonlar, ob’ekt manzili va tavsifi, ijara muddati, oylik to‘lov va muddati, kommunal to‘lovlar kim to‘lashi, garov (depozit), buzilishda javobgarlik va tugatish shartlari yozilsin. Albatta yozma tuzing, muhim bo‘lsa advokatga ko‘rsating.']],
+marketolog:[['smm|reja|oylik','1 oylik SMM reja: 1-hafta — profil tayyorlash va tanishuv postlari; 2-hafta — mahsulot/xizmat haqida; 3-hafta — mijoz fikrlari va aksiya; 4-hafta — natijalar va savol-javob. Haftasiga 3–4 post, kunlik stories, haftada 1 video (reels).'],['instagram|post','Instagram post g‘oyalari: 1) mahsulot ortidagi jarayon; 2) mijoz sharhi; 3) foydali maslahat; 4) savol-javob; 5) chegirma yoki aksiya e’loni. Har postda aniq chaqiriq (kommentariya, yozing, saqlab qo‘ying) bo‘lsin.']],
+oqituvchi:[['kasr|reja|rejasi','5-sinf «Kasrlar» dars rejasi (45 daqiqa): 1) tashkiliy qism va takrorlash (5 daq); 2) yangi mavzu: kasr tushunchasi, surat va maxraj (15 daq); 3) rasm va misollar bilan mustahkamlash (15 daq); 4) mustaqil ish (7 daq); 5) baholash va uy vazifasi (3 daq).'],['savol|qiziqarli','Qiziqarli savollar: 1) Pitssani 8 bo‘lakka bo‘lib, 3 bo‘lagini yesak, qancha qoladi? 2) 1/2 va 2/4 ning farqi bormi? 3) Kasrni kundalik hayotda qayerda uchratamiz? 4) 3/4 ni o‘nlik kasr ko‘rinishda yozing. 5) Qaysi biri katta: 2/3 yoki 3/5?']],
+shifokor:[['bosh|ogri','Bosh og‘rig‘ining keng tarqalgan sabablari: stress va charchoq, uyqu yetishmasligi, suyuqlik kamligi, ko‘z zo‘riqishi, bo‘yin mushaklari tarangligi, kofein o‘zgarishi, migren. Kuchli, tez-tez yoki to‘satdan boshlangan og‘riq, ko‘ngil aynishi, ko‘rishning buzilishi bo‘lsa shifokorga murojaat qiling.'],['soglom|ovqat','Sog‘lom ovqatlanish: kuniga 3 marta asosiy ovqat, har gal sabzavot yoki meva, to‘liq donli non, yetarli oqsil (go‘sht, tuxum, dukkaklilar), kamroq shakar va tuz, kuniga 1.5–2 litr suv. Qovurilgan va juda yog‘li ovqatni kamaytiring. Surunkali kasalligi bo‘lsa shifokor maslahati kerak.']],
+psixolog:[['imtihon|qorq','Imtihon qo‘rquvini kamaytirish: oldindan rejalashtirib tayyorlaning, chuqur nafas oling (4 soniya nafas olish, 6 soniya chiqarish), imtihon oldidan yaxshi uxlang, o‘tgan muvaffaqiyatlaringizni eslang. Qo‘rquv kundalik hayotga xalaqit bersa, psixologga murojaat qiling.'],['motivat','Motivatsiyani saqlash: katta maqsadni kichik qadamlarga bo‘ling, har kuni bitta kichik ish qiling, taraqqiyotni yozib boring, o‘zingizni mukofotlang, kun tartibini barqaror qiling va charchaganingizda dam oling.']],
+oshpaz:[['retsept|palov','Osh (4–5 kishi): 1 kg guruch (yuvib, 1 soat xo‘llang), 1 kg go‘sht, 1 kg sabzi, 3 ta piyoz, 200 ml yog‘, 1 ta zira, tuz. Go‘shtni yog‘da qovuring, piyoz va sabzi qo‘shing, tuz va zira soling, suv quyib zirvak pishiring (40 daq). Guruchni tekis yoying, suv quying, bug‘lang va 20–25 daqiqa dimlang.'],['uyda|mahsulot','Uyda bor mahsulotlardan: tuxum va kartoshka bilan qovurma, makaron bilan sabzavotli sous, guruch va sabzi bilan oddiy palov, tuxumli omlet. Qaysi mahsulot borligini yozsangiz, aniqroq g‘oya beraman (AI ulanganda).']],
+sartarosh:[['yumaloq|yuz','Yumaloq yuz uchun yon tomoni qisqa, tepasi uzunroq soch (undercut, pompadur, tik soch) yuzni cho‘zilgan ko‘rsatadi. Yon tomonda qalin hajmdan qoching.'],['soqol','Soqolni parvarishlash: har kuni yumshoq shampun, soqol moyi yoki balzam, tarash, har 2–3 haftada chetini tekislash. Teri qichisa, namlovchi vosita ishlating.']],
+haydovchi:[['safar|tekshir','Uzoq safar oldidan: moy va sovutish suyuqligi sathi, shina bosimi va ehtiyot g‘ildirak, tormoz suyuqligi, chiroqlar, artgichlar va suv, akkumulyator, hujjatlar, domkrat va ogohlantirish belgisi. Yo‘l uchun suv va telefon zaryadlagich oling.'],['qish','Qishda: qish shinasi, akkumulyator holati, antifriz, tezlikni kamaytirish va masofani ikki baravar oshirish, tormozni silliq bosish, oyna suyuqligi (antizamerzayka) va sovuqda yonilg‘ini kam qoldirmaslik.']],
+fermer:[['pomidor','Pomidor yetishtirishda: quyoshli joy, unumdor yengil tuproq, 40–50 sm oraliqda ko‘chat ekish, muntazam va bir tekis sug‘orish (barg ho‘l bo‘lmasin), tayanch (bog‘lash), qo‘shimcha shoxchalarni olib tashlash, kasallik (fitoftora) va zararkunandalarga qarshi profilaktika.'],['tuproq|unumdor','Tuproq unumdorligini oshirish: chirigan go‘ng yoki kompost solish, almashlab ekish, yashil o‘g‘itlar (siderat), mulchalash, tuproq tahlili asosida mineral o‘g‘it berish va ortiqcha haydamaslik.']]
+};
+function localAnswer(p,q){
+  q=q.toLowerCase().replace(/[‘’ʻ'`]/g,'');
+  const f=FAQ[p.id];let best=null,bs=0;
+  if(f)f.forEach(r=>{let s=0;r[0].split('|').forEach(w=>{if(w&&q.includes(w))s+=w.length>3?2:1});if(s>bs){bs=s;best=r[1]}});
+  if(best)return best;
+  if(p.prices&&/narx|qancha|necha|pul/.test(q))return 'Taxminiy narxlar: '+p.prices.map(r=>r[0]+' — '+r[1]).join('; ')+'. Aniq narx bozorga va holatga qarab farq qiladi.';
+  if(p.tools&&/asbob|uskuna|jihoz/.test(q))return 'Asosiy asbob-uskunalar: '+p.tools.join(', ')+'.';
+  return null;
+}
+const MORE={
+mexanik:[
+['qachon kapital|kapital qachon|moy sarf','Kapital ta’mir belgilari: moy sarfining oshishi (1000 km ga 1 litrdan ko‘p), siqilishning pastligi, ko‘k tutun, quvvat yo‘qolishi, moy bosimining pastligi. Avval sabab diagnostika bilan aniqlansin, ba’zan faqat halqa yoki manjet almashtirish yetarli.'],
+['kompress|siqilish','Kompressiya dvigatel holatini ko‘rsatadi. Benzinli dvigatelda silindrlarda odatda taxminan 10–13 bar bo‘ladi va silindrlar orasidagi farq 1 bardan oshmasligi kerak (aniq me’yor modelga qarab farq qiladi). Kompressometr bilan isigan dvigatelda, svechalar olib, gaz pedali to‘liq bosilgan holda o‘lchanadi. Past bo‘lsa halqa, klapan yoki prokladka muammosi bo‘lishi mumkin.'],
+['tormoz','Tormoz kolodkalari odatda 25–50 ming km da yeyiladi (haydash uslubiga qarab). Belgilar: chiyillash, pedalning yumshoqligi, mashinaning bir tomonga tortishi, rul titrashi. Tormoz suyuqligini odatda har 2 yilda almashtirish tavsiya etiladi. Tormoz xavfsizlik tizimi, uni malakali ustaga ko‘rsating.'],
+['sarf|yonilgi|benzin','Yonilg‘i sarfi oshsa: havo filtri tiqilgan, svechalar eskirgan, shina bosimi past, kislorod datchigi yoki injektor nosoz, yoki keskin haydash va og‘ir yuk sabab bo‘lishi mumkin. Avval filtr, svecha va shina bosimini tekshiring, keyin kompyuter diagnostikasi qiling.'],
+['check|chek|diagnost|xato kod','«Check Engine» chirog‘i yonsa, OBD-II skaner bilan xato kodini o‘qing (masalan, P0300 — o‘t olishdagi uzilish). Chiroq miltillasa, dvigatel jiddiy nosoz: tezlikni kamaytirib, tezroq ustaga boring. Doimiy yonsa ham tezroq diagnostika qiling.'],
+['taqsimlash|grm|zanjir|tasma|remen','GRM (gaz taqsimlash) tasmasi odatda har 60–90 ming km da almashtiriladi (mashina qo‘llanmasiga qarang). Uzilsa, ba’zi dvigatellarda klapanlar porshenga urilib, jiddiy shikast yetadi. Tasma bilan birga rolik va nasosni almashtirish tavsiya etiladi.'],
+['antifriz|sovutish suyuq','Antifrizni odatda har 2–3 yilda yoki 40–60 ming km da almashtiring. Faqat mashinaga mos spetsifikatsiyadagisini ishlating (rangiga emas) va turli markalarni aralashtirmang. Sathi sovuq dvigatelda MIN va MAX orasida bo‘lishi kerak.'],
+['korobka|sepleniya|uzatma','Mexanik korobkada o‘tish qiyinlashsa yoki ovoz chiqarsa: korobka moyi, ilashish (sepleniya) diski yoki sinxronizatorlar tekshiriladi. Sepleniya odatda 80–150 ming km da yeyiladi. Moyni qo‘llanmaga qarab almashtiring.'],
+['prinsip|taktli|qanday ishlaydi','Benzinli dvigatel to‘rt taktda ishlaydi: kirish (havo-yonilg‘i aralashmasi), siqish, ish yo‘li (yonish va kengayish), chiqarish. Dizelda yonilg‘i siqilgan qizigan havoda o‘z-o‘zidan alangalanadi, svecha ishlatilmaydi.'],
+['ishga tushma|zavodsa|ot olma|turmaydi','Dvigatel ishga tushmasa: starter burilmasa — akkumulyator yoki starter; burilib o‘t olmasa — yonilg‘i nasosi, svecha, datchiklar yoki sug‘urtalar tekshiriladi. Ketma-ket tekshiring: kuchlanish, yonilg‘i bosimi, uchqun.'],
+['sovuq|qishda yurm','Sovuqda dvigatel qiyin yurishining sabablari: razryadlangan akkumulyator, qalin moy, kirlangan svechalar, noto‘g‘ri yonilg‘i. 5W-30 kabi suyuqroq moy va sifatli akkumulyator yordam beradi.']
+],
+avtoelektrik:[
+['generator','Generator zaryad bermasa: tasma bo‘sh yoki uzilgan, shyotka (cho‘tka) yeyilgan, regulyator-rele yoki diod ko‘prigi nosoz. Dvigatel yurganda akkumulyator klemmalarida 13.8–14.5 V bo‘lishi kerak; undan past bo‘lsa generator tekshiriladi.'],
+['sugurta|predoxranitel','Sug‘urta kuyaversa, ortiqcha yuk yoki qisqa tutashuv bor. Har doim aynan shu amperdagi sug‘urta qo‘ying; kuchliroq yoki sim bilan almashtirmang, bu yong‘inga olib kelishi mumkin.'],
+['fara|lampa|chiroq','Fara lampasi tez kuysa, kuchlanish ortiqcha (regulyator) yoki kontakt yomon bo‘lishi mumkin. Galogen lampani qo‘l bilan ushlamang (yog‘ izi tez kuydiradi). LED lampani mashinaga moslashini tekshiring.'],
+['signalizatsiya','Signalizatsiya o‘z-o‘zidan ishlasa: batareya zaif, datchiklar sezgir yoki eshiklar yaxshi yopilmagan bo‘lishi mumkin. Pultdagi batareyani almashtiring va datchik sezgirligini sozlang.'],
+['multimetr','Multimetr bilan kuchlanish (V DC) zanjirga parallel, tok (A) ketma-ket, qarshilik (Ω) faqat o‘chirilgan zanjirda o‘lchanadi. Mashina o‘chiq paytda akkumulyatorda 12.4–12.7 V bo‘lsa yaxshi, 12.0 V dan past bo‘lsa deyarli razryad.'],
+['tok sizi|utechka|sizish','Tok sizishini topish: akkumulyator minusini uzib, ketma-ket ampermetrni (10A) ulang. Mashina o‘chiq va 20–30 daqiqa kutilgandan keyin odatda 50 mA (0.05 A) dan oshmasligi kerak. Sug‘urtalarni birma-bir olib, sizish qaysi zanjirda ekanini toping.']
+],
+kuzov:[
+['shpaklyovka|shpatlevka|shpakl','Avtomobil shpaklyovkasini yupqa qatlam-qatlam suring (umumiy qalinlik odatda 2–3 mm dan oshmasin). Quriganda P80 → P180 → P320 qog‘ozlar bilan silliqlang, keyin gruntovka qiling.'],
+['lak|jilo','Lak xiralashsa, P2000–P3000 nam qog‘ozda yengil silliqlab, polirovka pastasi bilan jilolang. Lakni ortiqcha kesib yubormaslik uchun avval kichik joyda sinang.'],
+['botiq|ezilgan|urilgan|vmyatina','Kichik botiqlarni bo‘yoqsiz (PDR) usulda tuzatish mumkin, agar bo‘yoq buzilmagan va metall cho‘zilmagan bo‘lsa. Katta urilishda detal to‘g‘rilanadi yoki almashtiriladi.'],
+['bamper','Plastik bamper yoriqlarini plastik payvand yoki maxsus yelim va armatura to‘ri bilan ta’mirlab, keyin shpaklyovka va bo‘yash mumkin. Mahkamlagichlari singan bo‘lsa, almashtirish arzonroq bo‘lishi mumkin.']
+],
+shinomontaj:[
+['yoz|mavsum|qish','Havo harorati doimiy +7 °C dan past bo‘lsa qish shinasi, yuqori bo‘lsa yoz shinasi samaraliroq. Qish shinasi yozda tez yeyiladi va tormoz yo‘lini uzaytiradi.'],
+['yeyil|protektor','Protektor chuqurligi ko‘p davlatlarda kamida 1.6 mm bo‘lishi talab qilinadi (mahalliy qoidani tekshiring); amalda 3 mm dan keyin almashtirish xavfsizroq. Tanga yoki protektor o‘lchagich bilan o‘lchang.'],
+['dot|yosh|eski','Shinaning ishlab chiqarilgan sanasi yon tomondagi DOT kodining oxirgi 4 raqamida: masalan, 2423 — 2023-yilning 24-haftasi. Shina odatda 5–6 yildan keyin almashtirilishi tavsiya etiladi (saqlash sharoitiga qarab).'],
+['teshil|prokol|yorik','Yon tomonidagi kesilish yoki katta yorilgan shinani ta’mirlab bo‘lmaydi, almashtiriladi. Protektordagi kichik teshikni (taxminan 6 mm gacha) ichkaridan zaplatka bilan ta’mirlash mumkin; tashqi tiqin faqat vaqtinchalik.'],
+['disk|quyma','Egilgan quyma diskni maxsus stanokda to‘g‘rilash mumkin, lekin yoriq bo‘lsa almashtiriladi. Disk va shina o‘lchamlari (R, ET, bolt shakli) mos bo‘lishi shart.']
+],
+elektrik:[
+['uzo|difavtomat','UZO (qoldiq tok qurilmasi) odatda 30 mA li bo‘lib, odamni tok urishidan himoya qiladi; hammom, oshxona va rozetka liniyalariga o‘rnatiladi. Difavtomat UZO va avtomatning vazifasini birlashtiradi.'],
+['schetchik|hisoblagich|kvt soat','Elektr hisoblagich sarfni kVt·soatda o‘lchaydi. Sarf = quvvat (kVt) × soat. Masalan, 2 kVt isitgich 5 soat ishlasa 10 kVt·soat sarflaydi.'],
+['quvvat|amper|yuk','Quvvat (Vt) = kuchlanish (V) × tok (A). 220 V da 1 kVt taxminan 4.5 A ga teng. 16A avtomat odatda 3.5 kVt gacha yukka mo‘ljallangan. Bir liniyaga ko‘p quvvatli texnikani ulamang.'],
+['qisqa tutash|chaqnadi|uchqun|kuyuk','Qisqa tutashuv belgilari: avtomat tez-tez o‘chadi, simdan kuyuk hidi keladi, rozetka qorayadi. Darhol liniyani o‘chiring, sababni topmay qayta yoqmang va elektrikka murojaat qiling.'],
+['led|svetodiod|yorugorlik|lyumen','LED lampalar akkor lampadan taxminan 80–85% kam energiya sarflaydi va uzoq xizmat qiladi. Quvvatni (Vt) emas, yorug‘lik oqimini (lm) solishtiring: 800 lm taxminan 60 Vt akkor lampaga teng.'],
+['tok urdi|tok urish','Kimnidir tok urgan bo‘lsa, avval tokni o‘chiring (avtomat yoki vilka) yoki quruq yog‘och/plastmassa bilan ajrating, qo‘l bilan tegmang. Nafas yoki yurak ishlamasa, tez yordam (103) chaqirib, birinchi yordam ko‘rsating.']
+],
+santexnik:[
+['bosim|suv kam|past','Suv bosimi past bo‘lsa: aerator yoki filtr tiqilgan, kran yarim ochiq, quvur ichida cho‘kindi yoki umumiy bosim past bo‘lishi mumkin. Avval aerator va filtrni tozalang.'],
+['sizish|oqish|oqyapti|sizyapti','Quvur ulanishidan suv sizsa: kranni yoping, ulanishni quriting, FUM/teflon lentani qayta o‘rang yoki prokladkani almashtiring. Payvand choki yorilgan bo‘lsa, qismni kesib yangisini payvandlang.'],
+['unitaz|bachok','Unitaz bachogidan suv oqsa, ichidagi rezina klapan yoki poplavok sozlamasi nosoz. Ehtiyot qismini almashtirish odatda arzon va oson.'],
+['boyler|isitgich|kotyol','Suv isitgich (boyler) nakipi bilan qoplansa, tez isimaydi va ko‘p elektr sarflaydi. Yiliga bir marta tozalang va magniy anodni tekshiring.'],
+['radiator|isitish','Radiator yuqorisi sovuq, pastki qismi issiq bo‘lsa, ichida havo bor: Mayevskiy kranidan havoni chiqaring. Pastki qismi sovuq bo‘lsa, ifloslik yig‘ilgan bo‘lishi mumkin: radiatorni yuvish kerak.'],
+['quvur tur|metall plast|mis quvur','PPR quvur arzon va uzoq xizmat qiladi, metall-plastik oson egiladi, mis mustahkam lekin qimmat. Isitish uchun armaturalangan PPR yoki metall-plastik ishlatiladi.']
+],
+payvandchi:[
+['tok|amper','Taxminiy tok: elektrod diametri × 30–40 A (masalan, 3 mm elektrod uchun taxminan 90–120 A). Yupqa metallda va vertikal chokda pastroq, qalin metallda yuqoriroq tok. Mashq qilib sozlang.'],
+['argon|tig','TIG (argon) payvandida volfram elektrod va inert gaz (argon) ishlatiladi; chok toza va aniq chiqadi, alyuminiy, zanglamas po‘lat va yupqa metall uchun juda yaxshi. Ish sekinroq va ko‘nikma talab qiladi.'],
+['yarim avtomat|mig|mag|sim payvand','Yarim avtomat (MIG/MAG) payvandida sim avtomatik beriladi, ish tez va o‘rganish oson. Po‘lat uchun CO₂ yoki aralash gaz (Ar+CO₂), alyuminiy uchun toza argon ishlatiladi.'],
+['govak|pora|kovak','Chokdagi g‘ovaklar metallning iflosligi, nam elektrod yoki gaz himoyasining yetishmasligidan paydo bo‘ladi. Metallni tozalang, elektrodni quriting, shamolda ishlamang.']
+],
+quruvchi:[
+['beton|sement|aralashma','Oddiy beton aralashmasi taxminan 1:2:4 (sement : qum : shag‘al hajm bo‘yicha), suv sement og‘irligining 45–55% atrofida olinadi. Konstruksiyaga qarab marka (M200, M300) tanlanadi; muhim ob’ektda muhandisga ko‘rsating.'],
+['styajka|pol tekis','Pol tekislash (styajka): asos tozalanadi va gruntlanadi, mayoqlar qo‘yiladi, sement-qum aralashmasi (1:3) yoyilib tekislanadi. Qalinligi odatda 3–5 sm; to‘liq qurishi uchun 2–4 hafta kutish tavsiya etiladi.'],
+['gips|gkl|gipsokarton','Gipsokarton (GKL) devorlar metall profil karkasga mahkamlanadi va yuk ko‘tarishga mo‘ljallanmagan. Vintlar orasi 15–25 sm, choklar armatura lentasi va shpaklyovka bilan yopiladi.'],
+['izolyatsiya|penoplast|issiqlik','Issiqlik izolyatsiyasi sifatida penoplast (EPS), ekstruziya penopleks (XPS) yoki mineral paxta ishlatiladi. Devorni tashqaridan izolyatsiya qilish issiqlikni saqlaydi va kondensatni kamaytiradi.'],
+['gidroizolyatsiya|hammom','Hammomda pol va devorning pastki 20–30 sm qismi gidroizolyatsiya (mastika yoki membrana) bilan qoplanadi, burchaklarda lenta ishlatiladi; keyin kafel yotqiziladi.']
+],
+duradgor:[
+['mdf|dsp|ldsp|farqi','DSP (LDSP) — yog‘och qirindisidan presslangan, arzon, namlikdan qo‘rqadi. MDF — mayda tolali, silliq yuza, frezerlash va bo‘yash uchun yaxshi. Massiv yog‘och eng mustahkam va qimmat.'],
+['yongoq|eman|qaragay|yogoch turlari','Yong‘oq — chiroyli va mustahkam, qimmat. Eman — juda qattiq va chidamli. Qarag‘ay — arzon, yumshoq, oson ishlanadi, qurilish va mebelga ketadi. Tanlov byudjet va maqsadga bog‘liq.'],
+['eshik','Eshik o‘rnatishda: qutini (korobka) sath bilan to‘g‘ri qo‘ying, ponalar va ko‘pik bilan mahkamlang, atrofidagi tirqish 2–3 mm bo‘lsin, ilgak joylarini aniq belgilang.'],
+['yelim|mixlash|ulash','Yog‘och ulash usullari: yelim (PVA/poliuretan), shurup, dubel, shpilka, «lastochkin xvost» ulanishi. Muhim ulanishda yelim va mexanik mahkamlashni birga ishlating.'],
+['silliqla|shlif','Silliqlashni dag‘al (P80–P120) qog‘ozdan boshlab, nozikroqqa (P180–P240) o‘ting, yog‘och tolasi bo‘ylab. Lakdan oldin changni tozalang.']
+],
+konditsioner:[
+['freon|gaz quy|gaz yetish','Freon (sovutish agenti) o‘z-o‘zidan tugamaydi: kamaysa, tizimda sizish bor. Faqat to‘ldirish emas, sizishni topib ta’mirlash kerak. Zamonaviy konditsionerlarda ko‘pincha R32 yoki R410A ishlatiladi.'],
+['ornatish|montaj|ornat','O‘rnatish: ichki blok devorning yuqori qismiga, tashqi blok barqaror kronshteynga; quvur va elektr sim o‘tkaziladi, vakuum nasos bilan tizim havosi so‘rib olinadi, drenaj qiyaligi saqlanadi. Vakuumlashsiz o‘rnatish keyin buzilishga olib keladi.'],
+['inverter','Inverter konditsioner quvvatini silliq o‘zgartiradi, shuning uchun oddiy turdagiga qaraganda taxminan 30–50% gacha kam elektr sarflaydi va haroratni barqaror ushlaydi.'],
+['tozala|filtr|hid','Ichki blok filtrini har 2–4 haftada yuving; yiliga bir marta ichki va tashqi blokni mutaxassis tozalasin. Yoqimsiz hid odatda chang va mog‘ordan; tozalash zarur.'],
+['gradus|harorat','Yozda 24–26 °C ga qo‘yish sog‘liq va tejamkorlik uchun yaxshi; tashqi havo bilan farq 6–8 °C dan ortiq bo‘lmasin.']
+],
+telefon:[
+['ekran|oyna|siniq','Ekran almashtirishda original yoki sifatli nusxa (OLED/LCD) tanlang. Narx modelga qarab juda farq qiladi. Almashtirishdan oldin ma’lumotlarni zaxiralang.'],
+['batareya|tez tush','Batareya 500–800 zaryad siklidan keyin sig‘imi taxminan 80% ga tushadi. Ekran yorug‘ligini kamaytiring va fon ilovalarni cheklang; batareya shishgan bo‘lsa, darhol almashtiring (xavfli).'],
+['virus|reklama','Telefonda g‘alati reklama va sekinlashish zararli ilova belgisi bo‘lishi mumkin. Noma’lum ilovalarni o‘chiring, faqat rasmiy do‘kondan o‘rnating; zavod sozlamalariga qaytish ham yordam beradi.'],
+['wifi|wi-fi|internet|router','Wi-Fi sekin bo‘lsa: routerni qayta yoqing, markaziy joyga qo‘ying, kanalni almashtiring (1, 6, 11), 5 GHz ni sinab ko‘ring va ulangan qurilmalar sonini kamaytiring.'],
+['windows|format|ornatish','Windows o‘rnatish: kamida 8 GB flesh, Microsoft’ning rasmiy ISO fayli, Rufus bilan yuklanadigan flesh tayyorlash, BIOS orqali yuklash va o‘rnatish. Oldin muhim fayllarni zaxiralang.'],
+['qiz|issiq|shovqin','Noutbuk qizisa: shamollatish teshiklarini changdan tozalang, termopastani (har 1–3 yilda) almashtiring, qattiq yuzada ishlating, sovutish tagligidan foydalaning.']
+],
+maishiy:[
+['titra|chiyil|ovoz','Kir yuvish mashinasi titrasa: yuk bir tomonga yig‘ilgan, transport boltlari olinmagan, oyoqlari tekis emas yoki amortizatorlar eskirgan bo‘lishi mumkin. Tekis qo‘yib, yukni teng taqsimlang.'],
+['hid|xid|mog','Kir yuvish mashinasidan hid chiqsa: rezina manjet va filtrda mog‘or bo‘ladi. Manjetni artib turing, yuvishdan keyin eshikni ochiq qoldiring, oyiga bir marta 60–90 °C da bo‘sh yuvish qiling.'],
+['qirov|muz bos|defrost','Muzlatgichda qirov ko‘p bo‘lsa: eshik rezinasi zich yopilmayapti yoki defrost tizimi nosoz. Vaqti-vaqti bilan muzlatgichni eritib, rezinani tekshiring.'],
+['changyutgich|pylesos|sormay','Changyutgich kuchsiz bo‘lsa: filtr yoki changyig‘gich to‘lgan, shlang yoki cho‘tka tiqilgan. Filtrni tozalang yoki almashtiring.'],
+['mikrotolqin|pech','Mikroto‘lqinli pechda metall idish ishlatmang. Ichini toza tuting, eshik qulfi va rezinasini tekshiring; ishlamasa, ichida yuqori kuchlanish borligi uchun o‘zingiz ochmang.'],
+['stabilizator|kuchlanish','Kuchlanish keskin o‘zgarsa texnika buziladi; muzlatgich va kir yuvish mashinasi uchun stabilizator yoki himoya relesi yaxshi.']
+],
+tarjimon:[
+['ingliz tili|til organ|til yodla','Til o‘rganish: har kuni 20–30 daqiqa, so‘zlarni jumlalarda yodlang, tinglash (podkast, film), gapirish mashqi va takrorlash (Anki kabi dasturlar). 1000–2000 eng ko‘p ishlatiladigan so‘z kundalik muloqot uchun asos bo‘ladi.'],
+['ielts|toefl|cefr|daraja','CEFR darajalari: A1–A2 boshlang‘ich, B1–B2 o‘rta, C1–C2 ilg‘or. IELTS 0–9 ball bilan baholanadi (universitet uchun odatda 6.0–7.0 talab qilinadi, muassasaga qarab farq qiladi).'],
+['sinxron|ogzaki|ketma-ket','Sinxron tarjimon gapirilayotgan paytda tarjima qiladi (maxsus kabina va jamoa kerak), ketma-ket tarjimon esa so‘zlovchi to‘xtaganda tarjima qiladi. Ikkalasi ham yuqori diqqat va mavzuga oldindan tayyorgarlikni talab qiladi.'],
+['notarial|hujjat tarjima|rasmiy hujjat','Rasmiy hujjat tarjimasi odatda tarjimon imzosi va notarius tasdig‘ini talab qiladi; talablar muassasa va davlatga qarab farq qiladi, avval qabul qiluvchi tashkilotdan so‘rang.'],
+['tarjimon bolish|tarjimon qanday','Tarjimon bo‘lish: ikki til bilimi (ona tilini mukammal bilish alohida muhim), tarjima nazariyasi va amaliyoti, soha lug‘atlari, CAT dasturlari (Trados, memoQ), portfolio va amaliyot.'],
+['ibora|jumla','Foydali iboralar: Thank you — rahmat; You’re welcome — marhamat; Excuse me — kechirasiz; How much is it? — Bu qancha turadi?; Where is…? — … qayerda?; Nice to meet you — tanishganimdan xursandman.']
+],
+dasturchi:[
+['javascript|js ','JavaScript — veb-sahifani jonlantiradigan til. Asoslar: o‘zgaruvchilar (let/const), funksiyalar, massivlar, DOM (sahifa elementlari bilan ishlash), hodisalar. Massivni saralash misoli: [3,1,2].sort((a,b)=>a-b).'],
+['html|css','HTML — sahifa tuzilishi (sarlavha, matn, rasm), CSS — ko‘rinish (rang, shrift, joylashuv). Avval HTML, keyin CSS, so‘ng JavaScript o‘rganing.'],
+['git|github','Git — kod o‘zgarishlarini saqlash tizimi. Asosiy buyruqlar: git init, git add ., git commit -m «xabar», git push. GitHub — kodni onlayn saqlash va ulashish joyi.'],
+['sql|baza','SQL — ma’lumotlar bazasi bilan ishlash tili. Asoslari: SELECT (o‘qish), INSERT (qo‘shish), UPDATE (o‘zgartirish), DELETE (o‘chirish), WHERE (shart), JOIN (jadvallarni bog‘lash).'],
+['error|bug|xatoni','Xatoni topish: xabarni diqqat bilan o‘qing (qaysi qator va nima), muammoni kichik qismga ajratib sinang, print/console.log bilan qiymatlarni chiqaring, so‘ng Google yoki Stack Overflow’dan qidiring.'],
+['suniy intellekt|ai nima|mashinali','Sun’iy intellekt (AI) — kompyuterlarning odamga xos vazifalarni bajarish qobiliyati. Mashinali o‘rganish (ML) — ma’lumotlardan o‘rganuvchi usullar. Boshlash uchun Python, NumPy/Pandas va scikit-learn’ni o‘rganing.'],
+['sayt yasash|veb sayt|sayt qanday','Sayt yasash: 1) maqsad va sahifalar rejasi; 2) HTML/CSS/JS yoki WordPress; 3) hosting va domen; 4) telefonga moslash. Kichik biznes saytini konstruktor (Tilda, Wix) bilan ham yasash mumkin.'],
+['python nima|python organ','Python — oson o‘qiladigan dasturlash tili: veb, ma’lumot tahlili, AI va avtomatlashtirishda keng ishlatiladi. Boshlash: o‘zgaruvchilar, if/for, funksiyalar, ro‘yxat va lug‘atlar.']
+],
+dizayner:[
+['figma','Figma — brauzerda ishlaydigan dizayn vositasi: kadrlar (frame), komponentlar, avtomatik joylashuv (auto layout), prototip. Boshlash uchun mobil ilova ekranini yasab ko‘ring.'],
+['shrift|font','Shrift tanlash: 1–2 ta shrift yetarli (sarlavha va matn uchun). Matn uchun o‘qish oson shriftlar (Inter, Roboto), sarlavha uchun xarakterliroq. Telefonda asosiy matn hajmi kamida 16 px bo‘lsin.'],
+['kontrast','Matn va fon kontrasti WCAG bo‘yicha kamida 4.5:1 bo‘lishi kerak (oddiy matn uchun). Och kulrang fonda och kulrang matn o‘qishni qiyinlashtiradi.'],
+['brend|brending','Yaxshi logotip oddiy, esda qoladigan, bir rangda ham yaxshi ko‘rinadigan va kichik hajmda ham o‘qiladigan bo‘ladi. Avval qog‘ozda eskiz, keyin vektor (SVG) shaklida yasang.'],
+['ui ux|ux farq|ui va ux','UI — ko‘rinish (tugma, rang, shrift). UX — foydalanish tajribasi (qulaylik, yo‘l, tushunarlilik). Yaxshi mahsulotda ikkalasi birga ishlaydi.'],
+['ranglar|rang nazariya|uygunlik','Rang uyg‘unligi: bir rang (monoxrom), qarama-qarshi (komplementar), yaqin (analog). 60-30-10 qoidasi: 60% asosiy, 30% ikkinchi, 10% urg‘u rangi.']
+],
+buxgalter:[
+['soliq|nds|qqs','Soliq turlari: daromad solig‘i, foyda solig‘i, QQS (qo‘shilgan qiymat solig‘i), ijtimoiy soliq. Stavkalar va tartib o‘zgarib turadi: aniq ma’lumotni soliq.uz saytidan yoki soliq mutaxassisidan tekshiring.'],
+['balans','Balans korxonaning ma’lum sanadagi holatini ko‘rsatadi: aktivlar (nimaga egamiz) = majburiyatlar (nima qarzmiz) + o‘z kapitali. Tenglik doim saqlanadi.'],
+['foyda|zarar|rentabel','Foyda = daromad − xarajatlar. Rentabellik (%) = foyda ÷ daromad × 100. Sof foyda — soliq va barcha chiqimlardan keyingi qoldiq.'],
+['amortizatsiya','Amortizatsiya — asosiy vosita (uskuna, mashina) qiymatini foydali xizmat muddati davomida xarajatga bosqichma-bosqich yozish. Eng oddiy usul: boshlang‘ich qiymat ÷ xizmat muddati (yil).'],
+['jamgarma|investitsiya|murakkab foiz','Murakkab foiz formulasi: S = P × (1 + r)^n, bunda P — boshlang‘ich summa, r — yillik foiz (o‘nlik kasrda), n — yillar. Masalan, 10 mln so‘m 15% yillik foizda 3 yilda taxminan 15.2 mln so‘m bo‘ladi.'],
+['kredit|annuitet','Annuitet to‘lovda oylik to‘lov bir xil, dastlab ko‘proq foiz to‘lanadi. Differensial to‘lovda asosiy qarz teng bo‘linadi, to‘lov kamayib boradi. Kredit olishdan oldin umumiy qiymatni (komissiya bilan) hisoblab ko‘ring.'],
+['vlookup|vpr','VLOOKUP: =VLOOKUP(izlanuvchi; jadval; ustun_raqami; 0). U izlanuvchi qiymatni jadvalning birinchi ustunidan topib, ko‘rsatilgan ustundan qiymat qaytaradi. Yangi Excel’da XLOOKUP qulayroq.']
+],
+huquqshunos:[
+['ariza','Ariza tuzilishi: yuqorida qabul qiluvchi (lavozim, F.I.Sh.) va yuboruvchi ma’lumotlari, markazda «ARIZA» so‘zi, mazmun (nima so‘rayapsiz va asos), ilovalar ro‘yxati, sana va imzo.'],
+['meros|vasiyat','Meros va vasiyat masalalari murakkab va qonunga bog‘liq. Aniq ma’lumot uchun notarius yoki advokat bilan maslahatlashing.'],
+['shartnoma tuz|shartnomada nima|shartnoma mazmun','Shartnomada: tomonlar, predmeti, narxi va to‘lov tartibi, muddatlari, tomonlarning majburiyatlari, javobgarlik, nizolarni hal etish tartibi, rekvizitlar va imzolar bo‘lishi kerak. Imzolashdan oldin hamma bandni o‘qing.'],
+['sudga|sud ','Sudga murojaat qilishdan oldin dalillarni (shartnoma, tilxat, yozishmalar) to‘plang, da’vo muddatini tekshiring va advokat bilan maslahatlashing. Da’vo arizasi yozma shaklda beriladi.'],
+['advokat|yurist','Advokat — advokatura a’zosi, sudda himoya qiladi va maxfiylik huquqiga ega. Yurist — umumiy huquqiy bilimga ega mutaxassis (masalan, korxona yuriskonsulti).'],
+['dtp|avariya','DTPda: avtomobillarni joyidan siljitmay, avariya belgisini qo‘ying, jabrlanganlarga yordam bering, 102 va 103 ga qo‘ng‘iroq qiling, surat va guvohlar ma’lumotini yig‘ing, sug‘urta kompaniyasiga xabar bering.']
+],
+marketolog:[
+['auditoriya|maqsadli','Maqsadli auditoriya — mahsulotingizni sotib olishi ehtimoli yuqori odamlar: yosh, jins, joylashuv, daromad, qiziqish, muammo. 2–3 ta «mijoz portreti» (persona) yozing.'],
+['ctr|cpc|roi|konversiya','CTR = bosishlar ÷ ko‘rishlar × 100%. CPC = xarajat ÷ bosishlar. Konversiya = harakat qilganlar ÷ tashrif buyurganlar. ROI = (daromad − xarajat) ÷ xarajat × 100%.'],
+['telegram|kanal','Telegram kanal: aniq mavzu, haftasiga 3–5 foydali post, rasm yoki video, chaqiriq (CTA), reklama almashinuvi. Auditoriya sifati soniga qaraganda muhimroq.'],
+['tiktok|reels|video','Qisqa videoda dastlabki 2–3 soniyada e’tiborni torting, aniq foyda yoki qiziqarli g‘oya bering, subtitr qo‘shing va oxirida chaqiriq bering. Haftasiga 3–5 ta video yetarli.'],
+['brend|brending','Brend — nom, logotip va mijozning sizga bo‘lgan tasavvuri. Ranglar, ovoz uslubi va va’dalar bir xil bo‘lsa brend esda qoladi.'],
+['reklama byudjet|byudjet','Reklama byudjeti odatda daromadning 5–15% atrofida (soha va bosqichga qarab). Kichik byudjet bilan boshlab, A/B sinov orqali ishlaydigan variantni kuchaytiring.'],
+['voronka|sotuv','Sotuv voronkasi: xabardorlik → qiziqish → ko‘rib chiqish → xarid → qayta xarid. Har bosqichda mos kontent va taklif bering.']
+],
+oqituvchi:[
+['diqqat|etibor|qiziqtir','O‘quvchi e’tiborini saqlash: dars boshida qiziqarli savol, kichik guruhlarda ishlash, o‘yin va musobaqa elementlari, vizual materiallar, mavzuni hayotga bog‘lash, har 15–20 daqiqada faoliyat turini almashtirish.'],
+['baholash|baho','Baholash adolatli va oldindan ma’lum mezonlarga asoslansin. Jarayon (formativ) va yakuniy baholashni birga ishlating, izoh bering.'],
+['test tuz|test','Yaxshi test savoli bitta aniq javobga ega bo‘lishi, javob variantlari mantiqiy bo‘lishi va savol bitta narsani o‘lchashi kerak. 4 variantli (bittasi to‘g‘ri) test ko‘p ishlatiladi.'],
+['intizom|sinf boshqar','Sinf boshqaruvi: qoidalarni birgalikda belgilang, izchil bo‘ling, ijobiy rag‘batlantiring, muammoni xotirjam va shaxsiy tarzda hal qiling, ota-onalar bilan aloqa o‘rnating.'],
+['foiz','Foiz — 100 dan bir qism. 20% = 20/100 = 0.2. Sondan foiz topish: son × foiz ÷ 100. Masalan, 200 ning 15% i = 200 × 15 ÷ 100 = 30.']
+],
+shifokor:[
+['isitma|harorat','Isitma (odatda 38 °C dan yuqori) ko‘pincha infeksiyaga javob. Ko‘p suyuqlik iching, dam oling. Katta yoshlilarda 3 kundan ortiq davom etsa, 39.5 °C dan oshsa, nafas qisilsa, bo‘yin qotsa yoki chaqaloqda bo‘lsa darhol shifokorga murojaat qiling.'],
+['uyqu','Katta yoshlilarga odatda 7–9 soat uyqu kerak. Yaxshi uyqu uchun: bir xil vaqtda yotish, tunda ekranni kamaytirish, kechqurun kofeinsiz bo‘lish, xonani salqin va qorong‘i qilish.'],
+['suv ich|suv qancha','Kundalik suv ehtiyoji taxminan 1.5–2 litr (iqlim, faollik va sog‘likka qarab farq qiladi). Siydik rangi och sariq bo‘lsa yaxshi belgi. Yurak yoki buyrak kasalligi bo‘lsa, shifokor maslahati kerak.'],
+['qon bosim|bosim','Qon bosimi normasi taxminan 120/80 mm sim.ust. atrofida; takroriy o‘lchovlarda 140/90 va undan yuqori bo‘lsa, shifokorga murojaat qiling. O‘lchashdan oldin 5 daqiqa tinch o‘tiring.'],
+['yurak|kokrak','Ko‘krak og‘rig‘i, nafas qisilishi, chap qo‘lga yoki jagga og‘riq tarqalishi, sovuq ter yurak xurujining xavfli belgilari bo‘lishi mumkin: darhol 103 ga qo‘ng‘iroq qiling.'],
+['qand|diabet|shakar','Qondagi glyukoza ro‘za holatda odatda taxminan 3.9–5.5 mmol/l. Tez-tez chanqash, ko‘p siyish va charchoq diabet belgisi bo‘lishi mumkin: tekshiruv va shifokor ko‘rigi kerak.'],
+['vitamin','Vitaminlarni muvozanatli ovqatlanishdan olish eng yaxshi. D vitamin, B12 kabilar yetishmasligi tahlil bilan aniqlanadi; qo‘shimchalarni shifokor bilan kelishib iching.'],
+['birinchi yordam|kuyish|qon ket','Qon ketganda toza mato bilan bosib turing va jarohatni yuqoriroq ko‘taring. Kuyishda 10–20 daqiqa salqin (muz emas) oqar suv ostida ushlang. Jiddiy holatlarda 103 ga qo‘ng‘iroq qiling.'],
+['allergiya','Allergiya belgilari: aksirish, qichish, toshma, shishish. Allergenni aniqlab, undan uzoqlashing. Tomoq shishishi va nafas qisilishi (anafilaksiya) tez yordam (103) talab qiladi.']
+],
+psixolog:[
+['stress','Stressni kamaytirish: chuqur nafas olish (4 soniya nafas olish, 6 soniya chiqarish), kunlik yengil harakat, yetarli uyqu, muammolarni yozib chiqish, ishonchli odam bilan suhbat. Stress haftalab davom etsa yoki kundalik hayotga xalaqit bersa, mutaxassisga murojaat qiling.'],
+['uyqusiz|uxlay olma','Uyqusizlikda: bir xil vaqtda yoting, tushdan keyin kofeinni kamaytiring, yotishdan oldin ekranlardan uzoqlashing, xonani qorong‘i va salqin qiling. 3 haftadan ortiq davom etsa, shifokorga murojaat qiling.'],
+['tashvish|xavotir','Tashvish ko‘p bo‘lsa: nafas mashqlari, tashvishni yozib chiqish, «nima mening qo‘limda» va «nima qo‘limda emas»ni ajratish va kichik harakat qilish. Doimiy tashvish psixologga murojaat qilish uchun asos.'],
+['jahl|achchiq|gazab','Jahl kelganda: 10 soniya to‘xtang, chuqur nafas oling, joyni vaqtincha tark eting, keyin xotirjam gapiring. Doimiy g‘azab bo‘lsa, mutaxassis yordami foydali.'],
+['tarbiya|bola','Bolani tarbiyalashda izchillik, hurmat, aniq chegaralar va mehr muhim. Bolangizni tinglang, xatolariga xotirjam javob bering.'],
+['tushkun|depressiya','Ikki haftadan ko‘p davom etadigan g‘amginlik, qiziqishni yo‘qotish, uyqu va ishtaha o‘zgarishi depressiya belgisi bo‘lishi mumkin: shifokor yoki psixologga murojaat qiling. O‘zingizga zarar yetkazish fikrlari bo‘lsa, darhol yaqin odamingizdan yoki mutaxassisdan yordam so‘rang.'],
+['ishonch|ozingga|kamtar','O‘ziga ishonchni oshirish: kichik maqsadlarga erishib borish, o‘zingizni boshqalar bilan emas, o‘tgan o‘zingiz bilan solishtirish, o‘zingizga mehribon bo‘lish, yangi ko‘nikmalar o‘rganish.']
+],
+oshpaz:[
+['somsa','Somsa: xamir (un, suv, tuz, moy), ichi — go‘sht, piyoz, yog‘, tuz, zira. Xamirni yupqa yoyib, to‘rtburchak qilib kesing, to‘ldiring, buklang va 200–220 °C da 25–35 daqiqa oltin rangga kirguncha pishiring.'],
+['manti','Manti: qiyma (go‘sht, piyoz, yog‘, tuz, zira) va yupqa xamir. Xamir to‘rtburchak kesilib, ichiga qiyma solinadi, burchaklari yopishtirilib, mantqozonda 40–45 daqiqa bug‘da pishiriladi.'],
+['lagmon','Lag‘mon: qo‘lda cho‘zilgan yoki tayyor lag‘mon xamir va sabzavotli go‘shtli sous (go‘sht, sabzi, piyoz, bulg‘or qalampiri, pomidor, sarimsoq). Xamir qaynatilib, sous bilan beriladi.'],
+['shurva','Shurva: qo‘y yoki mol go‘shti, kartoshka, sabzi, piyoz, bulg‘or qalampiri, pomidor, ko‘kat. Go‘shtni 1–1.5 soat qaynatib, sabzavotlarni qo‘shib yana 30–40 daqiqa pishiring.'],
+['xamir|non ','Oddiy xamir: 500 g un, 1 choy qoshiq tuz, 1.5 choy qoshiq quruq xamirturush, 300 ml iliq suv, 1 osh qoshiq moy. Qorib, 1–1.5 soat dam oldiring. Pishirish harorati taxminan 180–220 °C.'],
+['necha daraja|ichki harorat|pishganini','Go‘shtning ichki harorati: tovuq 74 °C, cho‘chqa va qiyma 71 °C, mol go‘shti 63 °C (o‘rtacha pishgan). Termometr bilan tekshirish xavfsiz.'],
+['saqlash|xavfsiz|muzlatgichda','Pishgan ovqatni 2 soat ichida muzlatgichga qo‘ying. Xom go‘sht va tayyor ovqatni alohida saqlang, bir xil taxtada ishlamang, qo‘lni yuving. Pishgan ovqat odatda 3–4 kun saqlanadi.'],
+['tuxum','Qaynatilgan tuxum: qaynagandan keyin 6–7 daqiqa (yumshoq sarig‘li), 10–12 daqiqa (qattiq). Sovuq suvga solsangiz, po‘chog‘i oson ketadi.']
+],
+sartarosh:[
+['soch tokil|sochim tok|soch parvarish','Soch to‘kilishi sabablari: stress, ovqatlanishdagi kamchiliklar (temir, D vitamin), gormonlar, irsiyat. Yumshoq shampun ishlating, juda issiq suvdan qoching. Tez to‘kilsa, dermatologga ko‘rsating.'],
+['fason|mashhur','Soch turmagini yuz shakli, soch tuzilishi va turmush tarziga qarab tanlang. Mashhur turlar: klassik, fade (o‘tish), undercut, krop. Sartaroshga rasm ko‘rsatsangiz, aniq natija olasiz.'],
+['oval|choyna|kvadrat|yuz shakl','Oval yuz deyarli har qanday soch turmagiga mos. To‘rtburchak yuzga yumshoq chiziqli turmaklar, cho‘zilgan yuzga hajmli yon tomonli turmaklar mos keladi. Aniq tanlov uchun sartarosh bilan maslahatlashing.'],
+['dezinfeksiya|tozalik|asbob','Sartaroshxonada asbob-uskunalar har mijozdan keyin dezinfeksiya qilinishi kerak; ustara pichog‘i bir martalik bo‘lsin, tarash va mashina tig‘lari tozalansin.']
+],
+haydovchi:[
+['tezlik|masofa','Xavfsiz masofa qoidasi: oldingi mashina bilan kamida 2–3 soniyalik masofa (yomg‘ir va qorda 4–6 soniya). Tezlikni yo‘l belgilari va sharoitga moslang.'],
+['tormoz yol|tormoz masofa','Tormoz yo‘li tezlikning kvadratiga proporsional: tezlik ikki barobar oshsa, tormoz yo‘li taxminan to‘rt barobar uzayadi. Nam yoki muzli yo‘lda ancha uzun bo‘ladi.'],
+['charchoq|uxlab','Haydashda charchoq belgilari: esnash, ko‘zning yumilishi, yo‘lni unutish. Xavfsiz joyda to‘xtab 15–20 daqiqa dam oling; har 2 soatda tanaffus qiling.'],
+['yomgir|sirpan','Yomg‘irda tezlikni kamaytiring, masofani oshiring, tormozni silliq bosing, faralarni yoqing. Birinchi yomg‘irda yo‘l ayniqsa sirpanchiq bo‘ladi.'],
+['tunda|kechqurun','Tunda tezlikni kamaytiring, qarshi mashina uchun yaqin faraga o‘ting, oyna va faralar toza bo‘lsin, ko‘z charchoqini hisobga oling.'],
+['hujjat|guvohnoma|prava','Haydovchida odatda haydovchilik guvohnomasi, texnik pasport (qayd etish guvohnomasi) va majburiy sug‘urta (OSAGO) bo‘lishi kerak. Aniq talablarni mahalliy qonunlardan tekshiring.']
+],
+fermer:[
+['sugor|tomchi','Tomchilatib sug‘orish suvni tejaydi, ildizga to‘g‘ridan-to‘g‘ri yetkazadi va kasallik xavfini kamaytiradi. Ertalab yoki kechqurun sug‘orish bug‘lanishni kamaytiradi.'],
+['ogit|azot|fosfor|kaliy','Asosiy oziqa moddalari: azot (N) — o‘sish va barg, fosfor (P) — ildiz va gullash, kaliy (K) — meva sifati va chidamlilik. O‘g‘it me’yori tuproq tahliliga qarab belgilanadi, ortiqcha berish zararli.'],
+['zararkunanda|kasallik|dori','Zararkunanda va kasalliklarga qarshi: muntazam kuzatuv, almashlab ekish, chidamli navlar, biologik vositalar va kerak bo‘lsa ruxsat etilgan pestitsidlarni yo‘riqnomaga ko‘ra ishlatish. Qo‘lqop va niqob taqing.'],
+['ekish|ekin|bugdoy|paxta','Ekish muddati ekin turi va hududga bog‘liq. Mahalliy qishloq xo‘jaligi mutaxassisidan yoki agrotexnik taqvimdan ekish va yig‘im-terim muddatlarini aniqlang.'],
+['chorva|qoy|sigir','Chorvachilikda: sifatli ozuqa va toza suv, vaqtida emlash, yashash joyi tozaligi va shamollatilishi, kasallikka e’tibor. Veterinar bilan doimiy aloqada bo‘ling.'],
+['issiqxona|teplitsa','Issiqxona fasl uzaytiradi va hosilni oshiradi. Shamollatish, harorat va namlik nazorati, tuproq almashtirish va kasalliklarga qarshi profilaktika muhim.'],
+['kislotalik|ph','Tuproq kislotaligi (pH) ko‘pchilik ekinlar uchun 6–7 oralig‘ida yaxshi. Eng aniq tahlilni agrokimyo laboratoriyasida o‘tkazish mumkin.']
+]
+};
+Object.keys(MORE).forEach(k=>{FAQ[k]=(FAQ[k]||[]).concat(MORE[k])});
+function fuzzy(p,q){
+  const ws=q.split(/[^a-z0-9]+/).filter(w=>w.length>=4).map(w=>w.slice(0,5));
+  if(!ws.length)return null;
+  const pool=(FAQ[p.id]||[]).map(r=>r[1]).concat(p.info||[]);
+  let best=null,bs=0;
+  pool.forEach(t=>{const tt=t.toLowerCase().replace(/[‘’ʻ'`]/g,'');let s=0;ws.forEach(w=>{if(tt.includes(w))s++});if(s>bs){bs=s;best=t}});
+  return(bs>=2||(bs===1&&ws.length===1))?best:null;
+}
+function localAnswer2(p,q0){
+  const q=q0.toLowerCase().replace(/[‘’ʻ'`]/g,'').trim();
+  if(/^(salom|assalom|hello|hi\b|alik)/.test(q))return 'Salom! Men '+p.n.toLowerCase()+' sohasidagi yordamchingizman. Savolingizni yozing yoki tayyor savollardan birini tanlang.';
+  if(/(rahmat|raxmat|tashakkur)/.test(q))return 'Arzimaydi! Yana savolingiz bo‘lsa, yozing.';
+  if(/(kim san|kimsan|sen kim|nima qila olasan)/.test(q))return 'Men '+p.n.toLowerCase()+' kasbi bo‘yicha tayyor ma’lumotlar bilan javob beruvchi yordamchiman. Savolingizni asosiy so‘zlar bilan yozing.';
+  const f=FAQ[p.id];let best=null,bs=0;
+  if(f)f.forEach(r=>{let s=0;r[0].split('|').forEach(w=>{if(w&&q.includes(w))s+=w.length});if(s>bs){bs=s;best=r[1]}});
+  if(best)return best;
+  if(p.prices&&/narx|qancha|necha|pul/.test(q))return 'Taxminiy narxlar: '+p.prices.map(r=>r[0]+' — '+r[1]).join('; ')+'. Aniq narx bozorga va holatga qarab farq qiladi.';
+  if(p.tools&&/asbob|uskuna|jihoz/.test(q))return 'Asosiy asbob-uskunalar: '+p.tools.join(', ')+'.';
+  return fuzzy(p,q);
+}
+function makeTyper(el){let target='',shown=0,done=false,res=null;const t=setInterval(()=>{if(shown<target.length){const step=Math.max(1,Math.ceil(target.length/250));shown=Math.min(target.length,shown+step);el.textContent=target.slice(0,shown);$("chat").scrollTop=1e9}else if(done){clearInterval(t);if(res)res()}},24);return{set(x){target=x},end(){done=true;return new Promise(r=>{res=r})}}}
+const LEARN={
+mexanik:{learn:['Avtomobil tuzilishini o‘rganing: dvigatel, uzatma, tormoz, osma, elektr tizimi.','Kollej yoki avtoservis kurslarida o‘qing (avtomexanik yo‘nalishi).','Tajribali usta qo‘lida shogird bo‘lib amaliyot qiling.','OBD-II diagnostika va ehtiyot qismlar katalogi bilan ishlashni o‘rganing.','Mashhur modellar (Damas, Nexia, Cobalt, Gentra) bo‘yicha servis qo‘llanmalarini o‘qing.','Xavfsizlik: domkrat va podstavka, yong‘in va kimyoviy moddalar qoidalari.']},
+avtoelektrik:{learn:['Elektr asoslari: kuchlanish, tok, qarshilik (Om qonuni).','Mashina elektr sxemalarini o‘qishni o‘rganing.','Multimetr va diagnostika asboblari bilan amaliyot qiling.','Akkumulyator, generator, starter tuzilishi va ta’miri.','Xavfsizlik: ishdan oldin akkumulyatorni uzing, qisqa tutashuvdan saqlaning.']},
+kuzov:{learn:['Kuzov tuzilishi, metall va plastik materiallar xossalari.','Shpaklyovka, gruntovka va bo‘yash texnologiyasi bosqichlari.','Kuzov ta’mirlash kurslari yoki usta qo‘lida amaliyot.','Rang tanlash va moslashtirish (rang kodi) ko‘nikmasi.','Himoya vositalari (respirator, qo‘lqop) va bo‘yoq xonasi qoidalari.']},
+shinomontaj:{learn:['Shina turlari, o‘lchamlari va belgilarini o‘rganing.','Shina almashtirish va balansirovka stanoklari bilan ishlash.','Usta qo‘lida 1–2 oy amaliyot.','Disklar (R, ET, bolt shakli) va bosim datchiklari haqida bilim.','Xavfsizlik: shinani shishirish va ko‘tarish qoidalari.']},
+elektrik:{learn:['Elektr asoslari: kuchlanish, tok, quvvat, Om qonuni.','Elektr xavfsizligi qoidalari va tok urishidan himoya.','Sxemalar (avtomat, UZO, rozetka, yoritish) va simlarni o‘qish.','Kollej yoki malaka kurslari; ba’zi ishlar uchun maxsus guruh yoki ruxsatnoma kerak bo‘ladi.','Tajribali elektrik bilan amaliyot qilib, kichik ishlardan boshlang.']},
+santexnik:{learn:['Quvur turlari (PPR, metall-plastik, mis) va fitinglar.','Suv ta’minoti, kanalizatsiya va isitish sxemalarini o‘rganing.','PPR payvandlash va quvur kesish amaliyoti.','Usta bilan kichik ishlarda yordam berib o‘rganing.','Sanitariya-texnik me’yorlar va xavfsizlik qoidalari.']},
+payvandchi:{learn:['Metall turlari va payvandlash usullari (MMA, MIG/MAG, TIG).','Kasb-hunar maktabi, kollej yoki payvandchilik kurslari, sertifikat.','Chok sifatini baholash va nuqsonlar sabablarini o‘rganing.','Gorizontal, vertikal va shift holatlarida payvandlash mashqi.','Xavfsizlik: maska, qo‘lqop, shamollatish, yong‘in xavfi.']},
+quruvchi:{learn:['Qurilish materiallari xossalari va ularning hisobi.','Chizmalarni o‘qish va o‘lchash (sath, ruletka, lazer).','Suvoq, shpaklyovka, kafel, pol ishlarini usta qo‘lida mashq qiling.','Smeta va material hisobini o‘rganing.','Qurilishdagi xavfsizlik (balandlikda ishlash, himoya kiyimi).']},
+duradgor:{learn:['Yog‘och va plita turlari (massiv, MDF, DSP) xossalari.','Chizma, o‘lchamlar va kesish rejasi bilan ishlash.','Asbob bilan ishlash: arra, frezer, randa, shurupovert.','Ulanish usullari, yig‘ish texnologiyasi va sirtni qoplash.','Kichik buyumlardan (javon, stol) boshlab mahoratni oshiring.']},
+konditsioner:{learn:['Sovutish sikli prinsipi (kompressor, kondensator, bug‘lantirgich).','O‘rnatish texnologiyasi: vakuumlash, quvur va drenaj.','Freon turlari, xavfsizlik va sertifikatlash talablari.','Diagnostika va ta’mir amaliyoti usta bilan.','Elektr xavfsizligi va balandlikda ishlash qoidalari.']},
+telefon:{learn:['Elektronika asoslari: sxemalar, komponentlar, lehimlash.','Telefon va noutbuk modellarining tuzilishi va servis qo‘llanmalari.','Lehim stansiyasi va mikroskop bilan ishlash amaliyoti.','Dasturiy ta’minot: o‘rnatish, qayta tiklash, ma’lumotlarni saqlash.','Antistatik himoya va mijoz ma’lumotlari maxfiyligi qoidalari.']},
+maishiy:{learn:['Texnikaning ishlash prinsipi (motor, nasos, termostat, sovutish).','Elektr zanjirlar va multimetr bilan o‘lchash.','Ehtiyot qismlarni tanlash va xato kodlarini o‘qish.','Usta qo‘lida kichik ta’mir amaliyoti.','Elektr va gaz xavfsizligi qoidalari.']},
+tarjimon:{learn:['Ikki tilni yuqori darajada (C1 atrofida) o‘rganing; ona tilingiz ham mukammal bo‘lsin.','Tarjima nazariyasi va amaliyoti: yozma va og‘zaki.','Soha lug‘atlari (tibbiyot, huquq, texnika) va atamalar bazasi.','CAT dasturlari (Trados, memoQ) bilan ishlashni o‘rganing.','Portfolio: namunaviy tarjimalar; sertifikat (masalan, IELTS) yoki diplom.'],tools:['Kompyuter yoki noutbuk','Tezkor internet','Lug‘atlar (Cambridge, Oxford, Linguee) va atamalar bazasi','CAT dasturi (Trados, memoQ)','Quloqchin va mikrofon (og‘zaki tarjima uchun)']},
+dasturchi:{learn:['Dasturlashga kirish: Python yoki JavaScript asoslari.','Algoritmlar va ma’lumotlar tuzilmasi (massiv, ro‘yxat, lug‘at, saralash).','Git/GitHub va buyruq qatori bilan ishlash.','Yo‘nalish tanlang: veb, mobil, ma’lumotlar, AI.','3–5 ta amaliy loyiha qilib, portfolio yarating.'],tools:['Noutbuk yoki kompyuter (kamida 8 GB RAM)','Kod muharriri (VS Code)','Git va GitHub akkaunti','Tezkor internet','Onlayn kurslar va hujjatlar (MDN, freeCodeCamp)']},
+dizayner:{learn:['Dizayn asoslari: kompozitsiya, rang, tipografika.','Dasturlar: Figma, Photoshop, Illustrator (yoki Canva).','Brend va UI/UX tamoyillari.','Kichik loyihalar bilan portfolio yarating (Behance, Dribbble).','Mijoz bilan ishlash va texnik topshiriqni tushunish.'],tools:['Kuchli kompyuter yoki noutbuk','Dizayn dasturlari (Figma, Photoshop, Illustrator)','Grafik planshet (ixtiyoriy)','Sifatli monitor (ranglar uchun)','Shrift va rasm resurslari']},
+buxgalter:{learn:['Buxgalteriya hisobi asoslari (debet-kredit, hisoblar rejasi).','Soliq tizimi va hisobotlar (soliq.uz bo‘yicha).','Excel va 1C kabi dasturlarda ishlash.','Birlamchi hujjatlar bilan ishlash (faktura, akt, nakladnoy).','Amaliyot: kichik korxonada yordamchi bo‘lib boshlang; sertifikat oling.'],tools:['Kompyuter yoki noutbuk','Excel/Google Sheets va 1C kabi hisob dasturi','Kalkulyator','Printer va skaner','Elektron imzo (talab etilsa)']},
+huquqshunos:{learn:['Huquq asoslari: konstitutsiya, fuqarolik, mehnat, jinoyat huquqi.','Yuridik oliy ma’lumot (bakalavr) va soha yo‘nalishi.','Hujjatlar bilan ishlash: shartnoma, ariza, da’vo.','lex.uz orqali qonunlarni kuzatib boring.','Amaliyot: advokat yoki yuridik firmada; kerak bo‘lsa litsenziya.'],tools:['Kompyuter yoki noutbuk','Qonun bazalari (lex.uz) va huquqiy kitoblar','Printer va skaner','Hujjat shablonlari','Elektron imzo']},
+marketolog:{learn:['Marketing asoslari: auditoriya, mahsulot, narx, kanallar.','Ijtimoiy tarmoqlar va reklama (Instagram, Telegram, Google Ads).','Analitika: CTR, CPC, konversiya.','Kontent va matn yozish, dizayn asoslari (Canva).','Kichik loyihada (do‘st yoki o‘z kanalingizda) amaliyot qiling.'],tools:['Noutbuk yoki kompyuter','Telefon (video va foto uchun)','Canva yoki Figma','Reklama kabinetlari (Meta, Google Ads)','Analitika va rejalashtirish vositalari']},
+oqituvchi:{learn:['Fan bo‘yicha chuqur bilim va uslubiyat.','Pedagogik institut yoki universitet; sertifikatlar.','Dars rejasi, test va baholash usullari.','Raqamli vositalar: Kahoot, Quizlet, Canva.','Amaliyot: maktab yoki o‘quv markazida; sinf boshqaruvi.'],tools:['Darsliklar va metodik qo‘llanmalar','Kompyuter yoki planshet','Proyektor yoki ekran','Doska va markerlar','Test va topshiriq shablonlari']},
+shifokor:{learn:['Tibbiyot institutida o‘qish (anatomiya, fiziologiya, farmakologiya).','Klinik amaliyot va ordinatura (mutaxassislik tanlash).','Litsenziya va malaka toifasi talablari.','Doimiy o‘qish: yangi klinik protokollar va kurslar.','Axloq, maxfiylik va bemor bilan muloqot ko‘nikmalari.'],tools:['Stetoskop','Qon bosimi o‘lchagich (tonometr)','Termometr','Tibbiy qo‘lqop, niqob va xalat','Tibbiy ma’lumotnomalar va protokollar']},
+psixolog:{learn:['Psixologiya fakulteti: umumiy, rivojlanish va klinik psixologiya.','Suhbat va tinglash ko‘nikmalari, psixodiagnostika.','Terapiya yo‘nalishlari (masalan, KBT) bo‘yicha kurslar.','Supervizya va o‘z terapiyasi.','Axloq qoidalari va maxfiylik.'],tools:['Tinch va qulay xona','Test va so‘rovnomalar','Yozuvlar uchun xavfsiz joy','Kompyuter (onlayn qabul uchun)','Kasbiy adabiyot']},
+oshpaz:{learn:['Pazandalik texnikalari: pichoq bilan ishlash, issiqlik ishlovi.','Oshpazlik kolleji yoki kurslar; oshxonada amaliyot.','Oziq-ovqat xavfsizligi va sanitariya qoidalari.','Retseptura, tannarx va porsiyalarni hisoblash.','Milliy va xalqaro taomlarni mashq qiling.'],tools:['Sifatli pichoqlar to‘plami va taxta','Qozon, kastryul, tova','Plita yoki pech','Oshxona tarozisi va termometr','Sanitariya kiyimi (fartuk, qalpoq)']},
+sartarosh:{learn:['Soch turmagi texnikalari: mashina, qaychi, ustara.','Sartaroshlik kursi va usta qo‘lida amaliyot.','Gigiena va asbob dezinfeksiyasi.','Trendlar va mijoz bilan muloqot.','Portfolio (oldin va keyin suratlar).'],tools:['Soch kesish mashinasi','Qaychi va taroqlar','Ustara va dezinfeksiya vositasi','Fartuk, kreslo va ko‘zgu','Fen va soch mahsulotlari']},
+haydovchi:{learn:['Yo‘l harakati qoidalarini mukammal o‘rganing.','Avtomaktabda o‘qish va imtihon topshirish.','Amaliy haydash: shahar, trassa, qishki sharoit.','Mashinaning asosiy nosozliklarini tekshirishni o‘rganing.','Navigatsiya va xavfsiz haydash odatlari.'],tools:['Haydovchilik guvohnomasi','Texnik pasport va majburiy sug‘urta (OSAGO)','Navigatsiya dasturi (telefon)','Domkrat, ehtiyot g‘ildirak, ogohlantirish belgisi','Birinchi yordam to‘plami va o‘t o‘chirgich']},
+fermer:{learn:['Tuproq, o‘simlik va sug‘orish asoslari.','Qishloq xo‘jaligi kolleji yoki kurslar; agronom maslahati.','Ekin turi va mintaqaga mos agrotexnika.','Zararkunanda va kasalliklarga qarshi kurash.','Bozor, narx va hosilni saqlash va sotish rejasi.'],tools:['Tomchilatib sug‘orish tizimi','Qo‘l asboblari (ketmon, belkurak, kesgich)','Traktor yoki motoblok (hajmga qarab)','Himoya kiyimi va qo‘lqop','Omborxona va ekin saqlash joyi']}
+};
+const CATS2=[
+[/shifokor|hamshira|dantist|terapevt|kardiolog|nevrolog|akusher|jarroh|farmatsevt|veterinar|psixiatr|okulist|ortoped|dermatolog|logoped|fizioterapevt|reabilitolog|masseur|massajchi|radiolog|endokrinolog|immunolog|epidemiolog|apteka|optik|ambulatoriya|reanimatolog|kosmetolog|manikyur/,['Tibbiyot kolleji yoki institutida tegishli yo‘nalishda o‘qing.','Asosiy fanlar: anatomiya, fiziologiya, farmakologiya.','Klinik amaliyot va malaka oshirishdan o‘ting.','Litsenziya va sertifikat talablarini aniqlang.','Gigiena, maxfiylik va bemor bilan muloqot qoidalariga amal qiling.'],['Stetoskop va termometr','Qon bosimi o‘lchagich (tonometr)','Tibbiy qo‘lqop, niqob va xalat','Sohaga mos maxsus tibbiy asbob-uskunalar','Tibbiy ma’lumotnomalar va protokollar']],
+[/oshpaz|konditer|novvoy|barmen|ofitsiant|qassob/,['Pazandalik yoki xizmat ko‘rsatish kursi yoki kollejida o‘qing.','Oshxona yoki zalda amaliyot qiling.','Oziq-ovqat xavfsizligi va sanitariya qoidalarini o‘rganing.','Retsept, tannarx va porsiyalarni hisoblashni o‘rganing.','Mijoz bilan muloqot va tezkor ishlash ko‘nikmasini oshiring.'],['Sifatli pichoqlar va taxta','Idish-tovoq va qozonlar','Plita yoki pech','Tarozi va termometr','Sanitariya kiyimi (fartuk, qalpoq, qo‘lqop)']],
+[/usta|montaj|chilangar|tokar|frezer|payvand|kran|traktor|ekskavator|gisht|beton|parket|oyna|shtukatur|qurilish|quruvchi|duradgor|kosiba|tomsoz|gazchi|mexanik|dengizchi|mashinist|soatsoz|poyabzal|tikuvchi|texnik|haydovchi|elektr/,['Soha asoslari va ishlatiladigan materiallarni o‘rganing.','Kasb-hunar maktabi, kollej yoki amaliy kurslarda o‘qing.','Tajribali usta qo‘lida shogird bo‘lib amaliyot qiling.','Xavfsizlik qoidalari va kerakli ruxsatnomalarni bilib oling.','Kichik ishlardan boshlab, mahoratni va mijozlar ishonchini oshiring.'],['Asosiy qo‘l asboblari to‘plami','O‘lchov asboblari (ruletka, sath)','Himoya vositalari (qo‘lqop, ko‘zoynak, niqob)','Sohaga mos elektr asboblari','Ish joyi yoki ustaxona']],
+[/oqituvchi|professor|murabbiy|tarbiyachi|repetitor|pedagog/,['Fan yoki sohangiz bo‘yicha chuqur bilim oling.','Pedagogika va ta’lim uslubiyatini o‘rganing.','Dars rejasi, test va baholashni mashq qiling.','Raqamli vositalardan (Kahoot, Canva) foydalanishni o‘rganing.','Maktab yoki o‘quv markazida amaliyot qiling.'],['Darsliklar va metodik materiallar','Kompyuter yoki planshet','Proyektor yoki ekran','Doska va markerlar','Test va topshiriq shablonlari']],
+[/rassom|fotograf|videograf|rejissyor|musiqachi|dizayner|illyustrator|animator|aktyor|xoreograf|model|stilist|montajchi|muallif|shoir|yozuvchi|blogger|podkaster|jurnalist|muxbir|diktor|prodyuser|kopirayter/,['Soha asoslari va tarixini o‘rganing.','Kurslar yoki ustozlar qo‘lida mahoratni oshiring.','Har kuni mashq qilib, kichik ijodiy loyihalar yarating.','Portfolio (ish namunalari) yarating va ijtimoiy tarmoqlarda ko‘rsating.','Mijoz yoki auditoriya bilan ishlash va fikr-mulohazani qabul qilishni o‘rganing.'],['Kompyuter yoki noutbuk','Sohaga mos dasturlar (tahrir, dizayn)','Kamera, mikrofon yoki asbob (sohaga qarab)','Yorug‘lik va ish joyi jihozlari','Portfolio uchun sayt yoki ijtimoiy tarmoq sahifasi']],
+[/buxgalter|bankir|iqtisod|auditor|moliya|broker|sugurta|kassir|inkassator|tadbirkor|menejer|logist|xr|turizm|marketing|reklama/,['Sohaning asosiy tushunchalari va hisob-kitoblarini o‘rganing.','Iqtisod, moliya yoki menejment yo‘nalishida o‘qing.','Excel, Google Sheets va sohaga oid dasturlarni o‘rganing.','Kichik amaliyot yoki yordamchi lavozimdan boshlang.','Muloqot, muzokara va hisobot yozish ko‘nikmalarini oshiring.'],['Kompyuter yoki noutbuk','Excel/Google Sheets va sohaga oid dasturlar','Kalkulyator','Hujjatlar bilan ishlash uchun printer va skaner','Telefon va ish suhbatlari uchun aloqa vositalari']],
+[/yurist|advokat|notarius|huquq|diplomat|politsiya|militsioner|xavfsizlik|qoriqchi/,['Huquq asoslari va tegishli qonunlarni o‘rganing.','Yuridik yoki tegishli yo‘nalishda oliy yoki maxsus ma’lumot oling.','Hujjatlar bilan ishlashni mashq qiling.','lex.uz orqali qonunlarni kuzatib boring.','Amaliyot va kerak bo‘lsa litsenziya yoki malaka oling.'],['Kompyuter yoki noutbuk','Qonunlar bazasi (lex.uz) va huquqiy adabiyot','Printer va skaner','Hujjat shablonlari','Maxsus kiyim yoki guvohnoma (kasbga qarab)']],
+[/dastur|muhandis|tester|analitik|admin|veb|mobil|data|devops|kiber|intellekt|geodezist|kartograf|arxitektor|fizik|kimyogar|matematik|biolog|geolog|ekolog|ilmiy|tadqiqotchi|astronom|agronom|dron|provayder|tarmoq|videokuzatuv/,['Sohaning asosiy fanlari va tushunchalarini o‘rganing.','Universitet, kollej yoki onlayn kurslarda o‘qing.','Amaliy loyihalar yoki laboratoriya ishlari bilan mashq qiling.','Zarur dasturlar va asboblar bilan ishlashni o‘rganing.','Portfolio yoki tadqiqot natijalarini to‘plang va tajriba orttiring.'],['Kompyuter yoki noutbuk','Sohaga mos dasturlar yoki o‘lchov asboblari','Tezkor internet','Ma’lumotnomalar va ilmiy resurslar','Kerak bo‘lsa maxsus uskuna yoki laboratoriya']]
+];
+function fallback2(n){
+  const p=fallback(n),k=n.toLowerCase().replace(/[‘’ʻ'`]/g,'');
+  let c=null;for(const r of CATS2){if(r[0].test(k)){c=r;break}}
+  p.learn=c?c[1]:['«'+n+'» kasbining asosiy tushunchalari va atamalarini o‘rganing (kitob, video, onlayn kurs).','Kollej, universitet yoki amaliy kurslarda o‘qing; kerak bo‘lsa sertifikat yoki litsenziya oling.','Tajribali mutaxassis qo‘lida amaliyot yoki shogirdlik qiling.','Kichik ishlar yoki loyihalar bilan mahoratingizni mashq qiling.','Xavfsizlik qoidalari va soha talablarini bilib oling.','Ish namunalaringizni to‘plang va aloqalar o‘rnating.'];
+  p.tools=c?c[2]:['Kompyuter yoki telefon va internet','Soha bo‘yicha kitob va onlayn kurslar','Kerakli ish asboblari (sohaga qarab)','Himoya vositalari va ish kiyimi (zarur bo‘lsa)','Hujjatlar va ish namunalari uchun papka'];
+  return p
+}
+const AI_URL="";
+var fromChip=false;
+function mkProxySample(url){return async(input,opts)=>{opts=opts||{};const msgs=typeof input==="string"?[{role:"user",content:input}]:input;let r;try{r=await fetch(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:msgs}),signal:opts.signal})}catch(e){throw{code:"upstream_error"}}let j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.text)throw{code:r.status===429?"rate_limited":"upstream_error"};if(opts.onText)opts.onText({text:j.text,delta:j.text});return{text:j.text}}}
+function crossAnswer(cur,q0){const q=q0.toLowerCase().replace(/[‘’ʻ'`]/g,'').trim();let best=null,bs=0,bp=null;P.forEach(p=>{if(p===cur)return;(FAQ[p.id]||[]).forEach(r=>{let s=0;r[0].split('|').forEach(w=>{if(w&&q.includes(w))s+=w.length});if(s>bs){bs=s;best=r[1];bp=p}})});return bs>=5?'«'+bp.n+'» bo‘limiga oid javob:\n\n'+best:null}
+function overview(p,q){const inf=(p.info||[]).slice(0,3).map(x=>'• '+x).join('\n');return 'Savolingiz: «'+q.slice(0,80)+'».\n\nBu mavzu bo‘yicha aniq javob uchun mutaxassisga murojaat qilish yoki AI dan so‘rash yaxshiroq. Hozircha «'+p.n+'» sohasi bo‘yicha eng muhim ma’lumotlar:\n'+inf+'\n\nAniqroq natija uchun savolni asosiy so‘zlar bilan yozing, masalan: «'+p.chips[0]+'»'}
+function errMsg(e){const c=e&&e.code;const m={not_granted:"AI ga ruxsat berilmadi. Sahifani yangilang va so‘ralganda ruxsat bering.",sampling_disabled:"Bu akkauntda Claude AI yoqilmagan.",not_declared:"AI bu ko‘rinishda ishlamaydi. Havolani Claude ilovasi yoki claude.ai orqali oching.",capability_disabled:"AI bu ko‘rinishda ishlamaydi. Havolani Claude ilovasi yoki claude.ai orqali oching.",capability_removed:"Claude ilovangizni yangilang.",rate_limited:"Juda ko‘p so‘rov yoki limit tugagan. Birozdan keyin urinib ko‘ring.",session_expired:"Claude akkauntingizga qayta kiring.",empty_completion:"AI javob bermadi. Savolni boshqacha yozing.",refused:"AI bu savolga javob bermadi. Savolni boshqacha yozing."};return m[c]||("Xatolik"+(c?" ("+c+")":"")+". Qayta urinib ko‘ring.")}
+async function send(){
+  const t=$("msg").value.trim();if(!t||busy)return;
+  const loc=localAnswer2(cur,t);const viaChip=fromChip;fromChip=false;
+  if(AI_URL&&!viaChip){$("msg").value="";bubble("u",t);return askAI(t,loc)}
+  if(loc){$("msg").value="";busy=true;bubble("u",t);const e0=bubble("a","...");await new Promise(r=>setTimeout(r,500));const tw0=makeTyper(e0);tw0.set(loc);await tw0.end();busy=false;return}
+  $("msg").value="";bubble("u",t);
+  const cr=crossAnswer(cur,t),txt=cr||overview(cur,t);
+  busy=true;const e1=bubble("a","...");await new Promise(r=>setTimeout(r,500));
+  const tw1=makeTyper(e1);tw1.set(txt);await tw1.end();
+  const bt=document.createElement("button");bt.className="ghost";bt.style.cssText="display:block;margin-top:12px";bt.textContent="🤖 AI dan batafsil so‘rash";bt.onclick=()=>{bt.remove();askAI(t)};e1.appendChild(bt);
+  busy=false
+}
+async function askAI(t,loc){
+  if(busy)return;
+  if(!(await ensureAI())){bubble("a","AI bu yerda ishlamayapti. Havolani Claude ilovasi yoki claude.ai orqali oching.");return}
+  busy=true;
+  hist.push({role:"user",content:t});
+  const sys="Sen "+cur.ai+" Foydalanuvchiga doim o‘zbek tilida (lotin yozuvida) javob ber, agar u boshqa tilni so‘ramasa. Javobing aniq, foydali va qisqa bo‘lsin. Narxlarni so‘mda, taxminiy deb ayt.";
+  const msgs=hist.slice(-12).map((m,i)=>i===0&&m.role==="user"?{role:"user",content:sys+"\n\n"+m.content}:m);
+  if(msgs[0].role!=="user")msgs.unshift({role:"user",content:sys});
+  const el=bubble("a","O‘ylamoqda...");const tw=makeTyper(el);
+  try{
+    const r=await sample(msgs,{cache:false,onText:({text})=>{tw.set(text)}});
+    tw.set(r.text);await tw.end();hist.push({role:"assistant",content:r.text})
+  }catch(e){
+    tw.set("");tw.end();if(loc){const tw2=makeTyper(el);tw2.set(loc);await tw2.end()}else el.textContent=errMsg(e);
+    hist.pop()
+  }
+  busy=false
+}
+$("diag").onclick=async()=>{const n=$("aiNote");n.textContent="Tekshirilmoqda...";const s=await ensureAI();if(!s){n.textContent="AI topilmadi. Sahifa Claude ilovasi yoki claude.ai ichida ochilmagan, yoki akkauntga kirilmagan bo‘lishi mumkin.";return}try{const r=await s("Faqat bitta so‘z yoz: tayyor",{cache:false,modelTier:"quick"});n.textContent="AI ishlayapti: "+String(r.text).slice(0,40)}catch(e){n.textContent=errMsg(e)}};
+$("keySave").onclick=()=>{const k=$("keyIn").value.trim();if(!k)return;LS.set("kasb_apikey",k);sample=mkKeySample(k);$("keyIn").value="";$("keyBox").classList.add("hide");$("aiNote").textContent="API kalit saqlandi. Savol yozib ko‘ring."};
+$("send").onclick=send;
+$("msg").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}};
+function showIntro(){
+  const el=$("intro"),cv=$("cv"),ctx=cv.getContext("2d");
+  let W=0,H=0,d=1,ps=[],raf=0,tm=0,closed=false;
+  const reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){d=window.devicePixelRatio||1;W=cv.width=Math.floor(innerWidth*d);H=cv.height=Math.floor(innerHeight*d);cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px"}
+  size();window.addEventListener("resize",size);
+  const N=Math.max(24,Math.min(70,Math.floor(innerWidth/14)));
+  for(let i=0;i<N;i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.7*d,vy:(Math.random()-.5)*.7*d,r:(1+Math.random()*2)*d});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const L=140*d;
+    for(let i=0;i<ps.length;i++){
+      const p=ps[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle="rgba(158,230,216,.8)";ctx.fill();
+      for(let j=i+1;j<ps.length;j++){const q=ps[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<L){ctx.strokeStyle="rgba(158,230,216,"+(0.28*(1-dist/L))+")";ctx.lineWidth=d;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+    }
+    raf=requestAnimationFrame(draw)
+  }
+  if(!reduce)draw();
+  function close(){
+    if(closed)return;closed=true;
+    cancelAnimationFrame(raf);clearTimeout(tm);window.removeEventListener("resize",size);
+    el.classList.add("out");setTimeout(()=>{el.remove()},700);
+    showAuth()
+  }
+  $("iskip").onclick=close;
+  tm=setTimeout(close,7000)
+}
+showIntro();
+</script>
+</body>
+</html>
